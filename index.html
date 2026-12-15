@@ -621,6 +621,8 @@ html body .jt,html body .js{display:block;background:none!important;-webkit-back
 html body .jt{text-shadow:0 2px 12px rgba(0,0,0,.4)!important;-webkit-text-stroke:0}
 html body .js{-webkit-text-fill-color:rgba(255,255,255,.92);text-shadow:0 1px 6px rgba(0,0,0,.35)!important}
 html body #s-join .jt{-webkit-text-stroke:.6px #fff}
+
+.pcard .demo-tag{position:absolute;top:26px;z-index:3;padding:6px 14px;border-radius:999px;background:#ffd27a;color:#4a2b00;font-weight:800;font-size:15px;letter-spacing:.5px;box-shadow:0 2px 8px rgba(0,0,0,.35);transform:rotate(-8deg)}.pcard .demo-l{left:12px}.pcard .demo-r{right:12px;transform:rotate(8deg)}
 </style>
 <style id="v15">
 /* v15: animated game icons, animated register background, animated sign-in/up tabs, location line */
@@ -1100,13 +1102,13 @@ function tick(){const left=lastSpin+864e5-Date.now(),b=$('#spinb'),s=$('#sps');i
 
  else{s.textContent=t('sp_ready');b.disabled=false}}
 setInterval(tick,1000);
-const PTS={mem:10,num:20,numBonus:10,rate:100,mathPer:10,snake:2,quiz:10,video:10,maxMB:15};let pts=0,gtab='snake',nd=null;try{pts=+localStorage.getItem('dua-pts')||0}catch(e){}
+const PTS={mem:10,num:20,numBonus:10,rate:50,mathPer:10,snake:2,quiz:10,video:10,maxMB:15};let pts=0,gtab='snake',nd=null;const ptsKey=()=> 'dua-pts-'+encodeURIComponent(mob);function loadPts(){try{if(!mob){pts=0;return}let v=localStorage.getItem(ptsKey());if(localStorage.getItem('dua-pts-migrated')!=='1'){if(v===null){const old=localStorage.getItem('dua-pts');if(old!==null){v=old;localStorage.setItem(ptsKey(),v)}}localStorage.setItem('dua-pts-migrated','1')}pts=Number(v)||0}catch(e){pts=0}}function savePts(){if(mob)save(ptsKey(),pts)}loadPts();
 const dk=(x=Date.now())=>new Date(x-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const GN={mem:['کارڈ گیم','Card game'],num:['1 2 3 گیم','1 2 3 game'],add:['جمع','Add'],sub:['تفریق','Subtract'],mul:['ضرب','Multiply'],div:['تقسیم','Divide'],snake:['سانپ','Snake'],ludo:['لڈو','Ludo'],quiz:['پہیلیاں','Riddles'],ttt:['ٹک ٹیک ٹو','Tic Tac Toe'],mole:['چوہا مارو','Whack a mole'],simon:['رنگ یاد کریں','Colour memory'],rps:['پتھر کاغذ قینچی','Rock Paper Scissors'],scr:['لفظ بنائیں','Word scramble'],guess:['نمبر بوجھیں','Guess number'],typing:['ٹائپنگ','Typing'],video:['ویڈیو دیکھنا','Watch video']};
 let SND=true;try{SND=localStorage.getItem('dua-snd')!=='0'}catch(e){}
 let AC=null;function snd(k){if(!SND||scr==='join')return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const f={tick:[600],dice:[380+Math.floor(Math.random()*320)],ok:[660,880],bad:[220,160],win:[523,659,784,1047],next:[784,988,1319]}[k]||[600];f.forEach((hz,i)=>{const o=AC.createOscillator(),g=AC.createGain(),t0=AC.currentTime+i*.12;o.frequency.value=hz;o.type=k==='bad'?'sawtooth':'sine';o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.15,t0);g.gain.exponentialRampToValueAtTime(.001,t0+.15);o.start(t0);o.stop(t0+.16)})}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('.gc,.gt'))snd('tick')},true);
-function addPts(p,l){snd('win');pts+=p;save('dua-pts',pts);prof.log=(prof.log||[]).concat({d:dk(),t:Date.now(),p,l:l||gtab}).slice(-200);saveProf();ptsUI()}
+function addPts(p,l){snd('win');pts+=p;savePts();prof.log=(prof.log||[]).concat({d:dk(),t:Date.now(),p,l:l||gtab}).slice(-200);saveProf();ptsUI()}
 function greetNow(){const h=new Date().getHours();if(h>=5&&h<12)return['🌅',u('صبح بخیر','Good Morning')];if(h>=12&&h<17)return['☀️',u('سہ پہر بخیر','Good Afternoon')];return h>=20||h<5?['🌙',u('شب بخیر','Good Night')]:['🌆',u('شام بخیر','Good Evening')]}
 function greetHTML(nm){const g=greetNow();return `<div class="greet" id="greet"><span class="gri" aria-hidden="true">${g[0]}</span><div><span class="grt1">${g[1]}</span>${nm?'<span class="grt2">'+nm+'</span>':''}</div></div>`}
 function wxPeriod(){const h=new Date().getHours();let p=h>=5&&h<12?'morning':h>=12&&h<17?'noon':h>=17&&h<20?'evening':'night';if(WXDAY===0&&p!=='night')p='night';else if(WXDAY===1&&p==='night')p='morning';return p} function wxHTML(){const st=[[8,12],[22,44],[38,10],[55,32],[70,8],[84,38],[92,18],[14,72],[60,74],[4,30],[30,64],[46,20],[48,58],[62,50],[76,60],[88,70],[96,50],[18,40],[36,36],[52,80],[68,28],[80,18],[94,84],[10,86],[26,84],[40,48],[72,76]].map((p,i)=>'<b class="stx" style="left:'+p[0]+'%;top:'+p[1]+'%;animation-delay:-'+(i*.7)+'s">★</b>').join('');return '<div class="wx" aria-hidden="true"><i class="sun"></i><i class="moon"></i><i class="cl" style="top:8px;animation-duration:30s"></i><i class="cl" style="top:50px;animation-duration:42s;animation-delay:-14s"></i><i class="cl" style="top:88px;animation-duration:36s;animation-delay:-26s"></i><i class="cl" style="top:28px;width:84px;height:24px;animation-duration:46s;animation-delay:-30s;opacity:.8"></i><i class="cl" style="top:124px;width:56px;height:17px;animation-duration:34s;animation-delay:-8s"></i><i class="cl" style="top:170px;width:92px;height:26px;animation-duration:52s;animation-delay:-38s;opacity:.75"></i><i class="cl" style="top:214px;width:60px;height:18px;animation-duration:40s;animation-delay:-20s;opacity:.85"></i><b class="bd" style="top:34px">🐦</b>'+st+'</div>'} function greetUpd(){$$('.pcard[data-wx]').forEach(e=>{e.dataset.wx=wxPeriod()});const g=greetNow();$$('.grt1').forEach(e=>e.textContent=g[1]);$$('.gri').forEach(e=>e.textContent=g[0])}
@@ -1156,7 +1158,7 @@ function profile(){const el=$('#pf');if(!el)return;
  const svB=((prof.pay||{}).bank)||{};if(pm==='bank'&&(psec===1||(svB.no&&psec!==2)))pbk=svB.bank||pbk;
  const d=(psec===2&&pfresh)?{}:((prof.pay||{})[pm]||{});
  const pay=pm==='bank'?`<div class="selv">🏦 ${pbk?esc(pbk):u('اوپر سے بینک چنیں','Pick a bank above')}</div><input type="hidden" id="p1" value="${esc(pbk)}">`+fl('p2',t('f_iban'),d.no,'text',1):fl('p2',pm==='jazz'?t('f_jn'):pm==='easy'?t('f_en'):u(pm+' نمبر',pm+' number'),d.no,'text',1);
- el.innerHTML=`<div class="pcard"><label class="av" for="pic">${prof.pic?`<img src="${prof.pic}" alt="">`:'👤'}<span class="cam" aria-hidden="true">📷</span></label><input id="pic" type="file" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none" aria-label="${u('تصویر بدلیں','Change photo')}"><div class="pname">${esc(prof.name||u('نیا صارف','New user'))}</div><div class="pid"><bdi dir="ltr">ID: ${idOf(mob)}</bdi></div><div style="color:#D5ECE8"><bdi dir="ltr">${mob}</bdi> · <bdi dir="ltr">${myCode()}</bdi></div><div style="margin-top:6px;font-weight:700">⭐ ${pts} ${u('پوائنٹ','points')}</div><div class="row" style="justify-content:center;margin-top:10px"><button class="btn2 pbtn" id="picb" type="button">📷 ${u('تصویر بدلیں','Change photo')}</button><button class="btn2 pbtn" id="emob" type="button">😀 ${u('ایموجی چنیں','Pick emoji')}</button></div><div id="emg" class="emg" hidden>${['😎','🦁','🐯','🦊','🐼','🦄','🚀','⭐','🌙','🕌','🌸','⚽','🎮','👑','🔥','💎'].map(x=>`<button type="button" class="emi" data-emo="${x}">${x}</button>`).join('')}</div></div>
+ el.innerHTML=`<div class="pcard">${(/^g:/.test(mob)||String(mob).includes("@"))?"":`<span class="demo-tag demo-l">${u("ڈیمو","DEMO")}</span><span class="demo-tag demo-r">${u("ٹیسٹنگ","TESTING")}</span>`}<label class="av" for="pic">${prof.pic?`<img src="${prof.pic}" alt="">`:'👤'}<span class="cam" aria-hidden="true">📷</span></label><input id="pic" type="file" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none" aria-label="${u('تصویر بدلیں','Change photo')}"><div class="pname">${esc(prof.name||u('نیا صارف','New user'))}</div><div class="pid"><bdi dir="ltr">ID: ${idOf(mob)}</bdi></div><div style="color:#D5ECE8"><bdi dir="ltr">${mob}</bdi> · <bdi dir="ltr">${myCode()}</bdi></div><div style="margin-top:6px;font-weight:700">⭐ ${pts} ${u('پوائنٹ','points')}</div><div class="row" style="justify-content:center;margin-top:10px"><button class="btn2 pbtn" id="picb" type="button">📷 ${u('تصویر بدلیں','Change photo')}</button><button class="btn2 pbtn" id="emob" type="button">😀 ${u('ایموجی چنیں','Pick emoji')}</button></div><div id="emg" class="emg" hidden>${['😎','🦁','🐯','🦊','🐼','🦄','🚀','⭐','🌙','🕌','🌸','⚽','🎮','👑','🔥','💎'].map(x=>`<button type="button" class="emi" data-emo="${x}">${x}</button>`).join('')}</div></div>
  <div class="card inv"><h3>🎁 ${u('آپ کا ریفرل کوڈ','Your referral code')}</h3><div class="code">${myCode()}</div><p class="mut">${u('اپنا کوڈ اپنے دوستوں کے ساتھ شیئر کریں اور بونس پائیں۔<br>ہر ریفرل کوڈ پر پائیں 500 پوائنٹ۔','Share your code with your friends and get a bonus.<br>Get 500 points on every referral code.')}</p><div class="row"><a class="btn wa-share" href="${waHref()}" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">${u('ریفرل لنک لینے کے لیے اس بٹن پر پریس کریں','Press this button to get the referral link')}</a></div></div>
  <div class="card"><h3>${u('اکاؤنٹ کی معلومات','Account details')}</h3>${fl('pn',t('f_name'),prof.name)}${fl('pu',u('یوزر نیم','Username'),prof.user,'text',1)}<div class="mut"><bdi dir="ltr">ID: ${idOf(mob)}</bdi> · ${u('آئی ڈی تبدیل نہیں ہوتی۔','The ID cannot be changed.')}</div><div class="row"><button class="btn" id="psv1">${u('محفوظ کریں','Save')}</button></div></div>
  <div class="card"><h3>${u('ادائیگی کا طریقہ','Payment method')}</h3><div class="pay2"><button class="chip" data-ptab="wd" aria-pressed="${ptab==='wd'}">💸 ${u('وڈرا','Withdraw')}</button><button class="chip" data-ptab="dep" aria-pressed="${ptab==='dep'}">💰 ${u('ڈپازٹ','Deposit')}</button></div>${ptab==='dep'?pdep():`${wdrop('p',pm==='jazz'?'JazzCash':pm==='easy'?'Easypaisa':pm,DD.p,'data-pm',w=>w==='JazzCash'?'jazz':w==='Easypaisa'?'easy':w,pm&&pm!=='bank')}${bdrop('pb',pbk,DD.pb,'data-pbk',pm==='bank')}${pm?plock(pay+fl('p3',t('f_acc'),d.name),d)+pbtn(d):`<div class="mut">${u('اوپر سے والٹ یا بینک چنیں۔','Pick a wallet or a bank above.')}</div>`}`}${pforgot()}</div>
@@ -1319,7 +1321,7 @@ function gpick(i){if(!gd||gd.lock||gd.o.includes(i)||gd.m.includes(i))return;gd.
  gdraw()}
 function toast(m){if(/غلط|Wrong|wrong/.test(m))snd('bad');const e=$('#toast');e.textContent=m;e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display='none',2600)}
 function fld(id,k,type='text',ltr=false){return `<div class="fld"><label for="${id}">${t(k)}</label><input id="${id}" type="${type}"${ltr?' dir="ltr"':''}></div>`}
-function go(s){if(s==='profile'&&!mob)s='join';if(s==='join'&&jtab!=='fp'){jtab=(!mob&&PREF())?'up':'ch';jstep=1}scr=s;$$('.scr').forEach(e=>e.hidden=e.id!=='s-'+s);$$('#nv button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===s||(b.dataset.go==='game'&&s==='spin')||(b.dataset.go==='menu'&&!['home','tasks','game','wallet','spin','join','profile'].includes(s))));if(s==='profile')profile();if(s==='join')join();if(s==='home')dash();if(s==='game'){ghub=true;gscreen()}scrollTo(0,0)}
+function go(s){if(!mob&&s!=='join')s='join';if(s==='join'&&jtab!=='fp'){jtab=(!mob&&PREF())?'up':'ch';jstep=1}scr=s;$$('.scr').forEach(e=>e.hidden=e.id!=='s-'+s);$$('#nv button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===s||(b.dataset.go==='game'&&s==='spin')||(b.dataset.go==='menu'&&!['home','tasks','game','wallet','spin','join','profile'].includes(s))));if(s==='profile')profile();if(s==='join')join();if(s==='home')dash();if(s==='game'){ghub=true;gscreen()}scrollTo(0,0)}
 let SPT=null;
 function sptype(ur){const P=ur?['محنت','علم','سچ','وقت','پاکستان','دعا','کتاب']:['apple','school','honesty','time','pakistan','book','water'];SPT={ur,w:P[R(0,P.length-1)]};$('#res').innerHTML=`⌨️ ${ur?'اردو ٹائپنگ':'English typing'}: ${u('یہ لفظ ٹائپ کریں، 10 پوائنٹ ملیں گے۔','type this word to get 10 points.')}<div class="card tyf" style="font-size:30px;text-align:center;margin:8px 0;direction:${ur?'rtl':'ltr'};user-select:none">${SPT.w}</div><input id="spin1" class="tyf" dir="${ur?'rtl':'ltr'}" style="width:100%;font-size:24px" autocomplete="off" autocapitalize="off" onpaste="return false"><div class="row"><button class="btn" id="spchk">${u('جانچیں','Check')}</button></div>`}
 function goVideos(){cat='video';go('tasks');tasks()}
@@ -1344,7 +1346,15 @@ function join(){const _jl=document.getElementById('jlg');if(_jl&&!_jl.getAttribu
  else if(jstep===1)h=`<div class="mut">${t('st')} 1/3</div>`+fld('a1','f_mob','text',1)+`<button class="btn" id="go">${t('b_send')}</button>`;
  else if(jstep===2)h=`<div class="mut">${t('st')} 2/3</div>`+`<div class="card" style="text-align:center"><div class="mut">${t('otp_demo')}</div><div class="code">${otp}</div></div>`+fld('a1','f_otp','text',1)+`<button class="btn" id="go">${t('b_verify')}</button>`;
  else h=`<div class="mut">${t('st')} 3/3</div>`+fld('a1','f_name')+fld('a2','f_pw','password')+secUI()+fld('a3','f_ref','text',1)+`<p class="mut">${u('ریفرل کوڈ اختیاری ہے۔ دوست کے لنک سے آئیں تو خود لگ جاتا ہے، ورنہ خالی چھوڑ دیں۔ رجسٹر ہوتے ہی آپ کا اپنا کوڈ والیٹ میں خود بخود نظر آئے گا۔','The code is optional. It fills in by itself if you came from a friend link, otherwise leave it empty. Your own code appears automatically in your Wallet right after you register.')}</p><div class="card" style="text-align:center"><div class="mut">${u('کوئی کوڈ نہیں ہے؟ یہ شروعاتی کوڈ استعمال کریں:','No code? Use this starter code:')}</div><div class="code">DUA-START1</div></div><button class="btn" id="go">${t('b_create')}</button>`;
- $('#jf').innerHTML=h;try{joinEnh()}catch(e){}try{gUI()}catch(e){}}
+ $('#jf').innerHTML=h;
+ if(jtab==='in'||jtab==='up'){
+   const demoNote=document.createElement('div');
+   demoNote.className='card';
+   demoNote.style.cssText='margin:0 0 12px;padding:12px;border:1px solid #d69e36;background:rgba(214,158,54,.10);text-align:center';
+   demoNote.innerHTML='<div style="font-weight:700;color:#ffd27a">'+u('موبائل نمبر سے اکاؤنٹ بنانا صرف ایک ڈیمو ہے۔ اگر آپ واقعی کمائی کرنا چاہتے ہیں تو Gmail سے سائن اپ کریں۔','Creating an Account using a Mobile Number is just a demo; if you Genuinely Want to Earn, Sign up Using Gmail.')+'</div>';
+   $('#jf').insertBefore(demoNote,$('#jf').firstChild);
+ }
+ try{joinEnh()}catch(e){}try{gUI()}catch(e){}}
 
 if (jtab === 'in') {
   $('#jf').insertAdjacentHTML('beforeend', `
@@ -1353,6 +1363,7 @@ if (jtab === 'in') {
       <input id="duaEmailLogin" type="email" placeholder="Email Address" style="width:100%;padding:12px;margin:8px 0">
       <input id="duaEmailLoginPassword" type="password" placeholder="Password" style="width:100%;padding:12px;margin:8px 0">
       <button class="btn" id="duaEmailLoginBtn" type="button">Email سے Login</button>
+      <button class="btn" id="duaEmailResetBtn" type="button" style="margin-top:8px;background:transparent;border:1px solid currentColor">پاس ورڈ بھول گئے؟ Reset Password</button>
     </div>
   `);
 }
@@ -1389,8 +1400,8 @@ const walList=()=>''; function deposit(){const h=$('#dh2');if(!h)return;h.textCo
  $('#df').innerHTML=((bk||wl)?`<div class="mut">${u('اس اکاؤنٹ میں رقم بھیجیں:','Send the money to this account:')}</div><div class="code red" style="font-size:${bk?17:22}px">${bk?DEP.bank.no:DEP.wallet.no}</div>${bk?`<div class="mut">${DEP.bank.bank}</div>`:''}`+fl('d1',t('f_amt'),'','text',1)+fl('d2',u('ٹرانزیکشن آئی ڈی (TID)','Transaction ID (TID)'),'','text',1)+`<button class="btn" id="ddb">${u('ڈپازٹ کی درخواست','Request deposit')}</button>`:`<div class="mut">${u('اوپر سے والٹ یا بینک چنیں۔','Pick a wallet or a bank above.')}</div>`)+(L.length?`<h3 style="margin-top:10px">${u('آپ کی درخواستیں','Your requests')}</h3>`+L.slice(-5).reverse().map(x=>`<div class="vi"><span><bdi dir="ltr">Rs ${esc(x.a)} · ${esc(x.tid)} · ${esc(x.m)}</bdi></span><span class="mut">${u('زیر جائزہ','Under review')}</span></div>`).join(''):'')}
 function render(){document.title=lang==='ur'?'دعا ارننگ ایپ':'Dua Earning App';document.documentElement.lang=lang;document.documentElement.dir=lang==='ur'?'rtl':'ltr';
  $$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));if(LOGO.shop)$('.brand').innerHTML=`<img src="${LOGO.shop}" alt="">`+t('brand');$('#lg').textContent=lang==='ur'?'English':'اردو';
- $('#nv').innerHTML=['home','tasks','game','wallet',mob?'profile':'join','menu'].map(s=>`<button data-go="${s}" aria-current="${s===scr}"><span class="ni" aria-hidden="true">${{home:'🏠',tasks:'📝',game:'🎮',wallet:'👛',join:'✍️',profile:'🪪',menu:'☰'}[s]}</span><span>${s==='profile'?u('پروفائل','Profile'):t('n_'+s)}</span></button>`).join('');
- const IC={profile:'🪪',home:'🏠',tasks:'📝',game:'🎮',wallet:'👛',join:'👤',contact:'💬'};$('#ml').innerHTML=Object.keys(IC).map(s=>`<button class="card mi" data-go="${s}"><span aria-hidden="true">${IC[s]}</span>${s==='contact'?u('رابطہ کریں','Contact us'):t('n_'+s)}</button>`).join('');
+ $('#nv').innerHTML=(mob?['home','tasks','game','wallet','profile','menu']:['join']).map(s=>`<button data-go="${s}" aria-current="${s===scr}"><span class="ni" aria-hidden="true">${{home:'🏠',tasks:'📝',game:'🎮',wallet:'👛',join:'✍️',profile:'🪪',menu:'☰'}[s]}</span><span>${s==='profile'?u('پروفائل','Profile'):t('n_'+s)}</span></button>`).join('');
+ const IC={profile:'🪪',home:'🏠',tasks:'📝',game:'🎮',wallet:'👛',join:'👤',contact:'💬'};$('#ml').innerHTML=Object.keys(IC).filter(k=>mob?true:['join','contact'].includes(k)).map(s=>`<button class="card mi" data-go="${s}"><span aria-hidden="true">${IC[s]}</span>${s==='contact'?u('رابطہ کریں','Contact us'):t('n_'+s)}</button>`).join('');
  {const WA='923317792366',msg=u('السلام علیکم! مجھے دعا ارننگ ایپ کے بارے میں مدد چاہیے۔','Hello! I need help with the Dua Earning App.')+(mob?' ID: '+idOf(mob):'');const h=$('#ct-h');if(h)h.textContent=u('رابطہ کریں','Contact us');const c=$('#ct');if(c)c.innerHTML=`<div class="card" style="text-align:center"><div style="font-size:46px" aria-hidden="true">💬</div><h3>${u('ہم سے واٹس ایپ پر رابطہ کریں','Contact us on WhatsApp')}</h3><p class="mut">${u('کوئی سوال، مسئلہ یا مدد چاہیے؟ ہمیں واٹس ایپ پر میسج کریں۔','Have a question, a problem or need help? Send us a message on WhatsApp.')}</p><div dir="ltr" style="font-size:20px;font-weight:800;letter-spacing:1px;margin:8px 0">+92 331 7792366</div><a class="btn wa-btn" href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${u('واٹس ایپ پر میسج کریں','Chat on WhatsApp')}</a></div>`}
  wheel();tasks();join();wallet();deposit();wtabs();tick();gdraw();codeUI();gtabs();ptsUI();profile();dash();gscreen();const hv=$('#hav');if(hv)hv.innerHTML=mob&&prof.pic?`<img src="${prof.pic}" alt="">`:'👤'}
 document.addEventListener('click',e=>{const sqt=e.target.closest('#sqt');if(sqt){sqopen=!sqopen;const l=$('#sqlist');if(l)l.hidden=!sqopen;sqt.setAttribute('aria-expanded',sqopen);const ar=$('#sqar');if(ar)ar.textContent=sqopen?'▲':'▼';return}
@@ -1432,7 +1443,7 @@ document.addEventListener('click',e=>{const sqt=e.target.closest('#sqt');if(sqt)
  const pb=e.target.closest('[data-pm]');if(pb){psec=0;pm=pb.dataset.pm;return profile()}
  if(e.target.id==='psv2'){const no=$('#p2').value.trim();if(!no||!$('#p3').value.trim()||(pm==='bank'&&!$('#p1').value))return toast(t('bad'));prof.pay=prof.pay||{};prof.pay[pm]={no,name:$('#p3').value.trim(),bank:pm==='bank'?$('#p1').value:''};saveProf();psec=0;pfresh=false;profile();wallet();return toast(u('ادائیگی کی معلومات محفوظ ہو گئیں','Payment details saved'))}
  if(e.target.id==='psv3'){const a=$('#o1').value,b=$('#o2').value,c=$('#o3').value;if(!a||b.length<6)return toast(u('نیا پاس ورڈ کم از کم 6 حرف کا ہو۔','New password must be at least 6 characters.'));if(b!==c)return toast(u('نئے پاس ورڈ آپس میں نہیں ملتے۔','New passwords do not match.'));['o1','o2','o3'].forEach(i=>$('#'+i).value='');return toast(u('پاس ورڈ بدل گیا (ڈیمو)','Password changed (demo)'))}
- if(e.target.id==='plo'){mob='';prof={};save('dua-mob','');render();return go('join')}
+ if(e.target.id==='plo'){mob='';pts=0;prof={};save('dua-mob','');render();return go('join')}
  const mq=e.target.closest('[data-m]');if(mq){if(X.done)return;const q=X.q[X.i];if(+mq.dataset.m===q.r)X.ok++;else toast(u('غلط! صحیح جواب: ','Wrong! Correct: ')+q.r);X.i++;if(X.i>=10){X.done=true;$('#gb').innerHTML=`<div class="card" style="text-align:center;font-size:24px">${X.ok}/10 ✔</div>`;$('#gm').textContent='';return fin(X.ok*PTS.mathPer+(X.ok===10?10:0),u('شاباش! ','Well done! ')+X.ok+'/10')}return mdraw()}
  const qo=e.target.closest('[data-qo]');if(qo){if(X.done||X.k!=='quiz')return;const q=X.q[X.i];if(+qo.dataset.qo===q.a)X.ok++;else toast(u('غلط! صحیح جواب: ','Wrong! Correct: ')+q.o[q.a]);X.i++;if(X.i>=5){X.done=true;$('#gb').innerHTML=`<div class="card" style="text-align:center;font-size:24px">${X.ok}/5 ✔</div>`;$('#gm').textContent='';return fin(X.ok*PTS.quiz+(X.ok===5?5:0),u('شاباش! ','Well done! ')+X.ok+'/5')}return qdraw()}
  const dd=e.target.closest('[data-d]');if(dd)return sdir(dd.dataset.d);
@@ -1476,12 +1487,12 @@ if (e.target.closest('#duaEmailSignupBtn')) {
 if(e.target.id==='jback'){jtab=(jtab==='fp')?'in':'ch';jstep=1;scrollTo(0,0);return join()}if(e.target.id==='tin'){jtab='in';scrollTo(0,0);return join()}if(e.target.id==='tup'){jtab='up';jstep=1;scrollTo(0,0);return join()}
  if(e.target.id==='wdb'){return toast($('#b1').value&&$('#b4').value&&(wm!=='bank'||$('#b2').value)?t('wd_ok'):t('bad'))}
  if(e.target.id==='go'){const a=$('#a1').value.trim();if(!a)return toast(t('bad'));
-  if(jtab==='in'){const n=norm(a);if(!n)return toast(t('bad_mob'));if(!$('#a2').value)return toast(t('bad'));if(!users.includes(n))return toast(u('یہ نمبر رجسٹر نہیں ہے۔ پہلے سائن اپ کریں۔','This number is not registered. Sign up first.'));{const ph=gpw(n);if(ph&&ph!==hs($('#a2').value))return toast(u('پاس ورڈ غلط ہے۔','Wrong password.'));if(!ph)spw(n,$('#a2').value)}mob=n;save('dua-mob',n);loadProf();render();go('home');authOk('in');return}
+  if(jtab==='in'){const n=norm(a);if(!n)return toast(t('bad_mob'));if(!$('#a2').value)return toast(t('bad'));if(!users.includes(n))return toast(u('یہ نمبر رجسٹر نہیں ہے۔ پہلے سائن اپ کریں۔','This number is not registered. Sign up first.'));{const ph=gpw(n);if(ph&&ph!==hs($('#a2').value))return toast(u('پاس ورڈ غلط ہے۔','Wrong password.'));if(!ph)spw(n,$('#a2').value)}mob=n;loadPts();save('dua-mob',n);loadProf();render();go('home');authOk('in');return}
   if(jstep===1){const n=norm(a);if(!n)return toast(t('bad_mob'));if(users.includes(n))return toast(u('یہ نمبر پہلے سے رجسٹر ہے، سائن ان کریں۔','This number is already registered. Sign in.'));jmob=n;otp=String(100000+Math.floor(Math.random()*900000));jstep=2;return join()}
   if(jstep===2){if(a!==otp)return toast(t('otp_bad'));jstep=3;return join()}
   if(jstep<3){jstep++;return join()}
   if(!$('#a2').value)return toast(t('bad'));if(+$('#a4').value<0)return toast(u('پہلے سیکیورٹی سوال چنیں۔','Please choose a security question first.'));if($('#a5').value.trim().length<2)return toast(u('سیکیورٹی سوال کا جواب لکھیں۔','Enter the security answer.'));const r=$('#a3').value.trim();
-  if(r&&(!/^DUA-[A-Z0-9]{6}$/i.test(r)||r.toUpperCase()===mk(jmob)))return toast(t('ref_bad'));users.push(jmob);save('dua-users',JSON.stringify(users));spw(jmob,$('#a2').value);save('dua-sec-'+jmob,JSON.stringify({q:+$('#a4').value,a:hs($('#a5').value)}));mob=jmob;save('dua-mob',mob);prof={name:$('#a1').value.trim(),user:'dua'+idOf(mob),pay:{},ref:r.toUpperCase()};save('dua-ref','');saveProf();codeUI();try{GN.signup=['سائن اپ بونس','Sign-up bonus']}catch(e){}addPts(500,'signup');
+  if(r&&(!/^DUA-[A-Z0-9]{6}$/i.test(r)||r.toUpperCase()===mk(jmob)))return toast(t('ref_bad'));users.push(jmob);save('dua-users',JSON.stringify(users));spw(jmob,$('#a2').value);save('dua-sec-'+jmob,JSON.stringify({q:+$('#a4').value,a:hs($('#a5').value)}));mob=jmob;loadPts();save('dua-mob',mob);prof={name:$('#a1').value.trim(),user:'dua'+idOf(mob),pay:{},ref:r.toUpperCase()};save('dua-ref','');saveProf();codeUI();try{GN.signup=['سائن اپ بونس','Sign-up bonus']}catch(e){}addPts(500,'signup');
   toast((r?t('ref_ok')+' ':'')+t('ok')+' '+u('🎁 500 پوائنٹ (5 روپے) سائن اپ بونس ملا!','🎁 You got 500 points (Rs 5) sign-up bonus!'));jstep=1;sqsel=-1;sqopen=false;render();go('profile');authOk('up')}
  if(e.target.id==='sh'){if(!myCode())return;const d={title:t('brand'),text:inviteText(),url:APP_URL},cb=()=>{try{navigator.clipboard.writeText(inviteMsg()).then(()=>toast(t('cpok')),()=>toast(t('cpno')))}catch(y){toast(t('cpno'))}};if(navigator.share){navigator.share(d).catch(x=>{if(!x||x.name!=='AbortError')cb()})}else cb();return}
  if(e.target.id==='cp'){if(!myCode())return;const done=()=>toast(t('cpok'));try{navigator.clipboard.writeText(inviteMsg()).then(done,()=>toast(t('cpno')))}catch(x){toast(t('cpno'))}}
@@ -1527,6 +1538,7 @@ function gDone(d){try{if(!d||!d.email||d.email_verified===false)return toast(u('
     }
 
     mob = n;
+    loadPts();
     save('dua-mob', n);
     loadProf();
     if (isNew) {
@@ -1575,6 +1587,17 @@ document.addEventListener('click', async function(e) {
       .then(user => emailDone(user))
       .catch(error => toast('Signup Error: ' + error.message));
 
+    return;
+  }
+
+  // Password reset using Firebase Authentication email link
+  if (target.closest('#duaEmailResetBtn')) {
+    const email = document.getElementById('duaEmailLogin')?.value.trim();
+    if (!email || !email.includes('@')) return toast('پہلے اپنا درست Email لکھیں۔');
+    if (!window.duaFirebasePasswordReset) return toast('Firebase ابھی تیار نہیں۔');
+    window.duaFirebasePasswordReset(email)
+      .then(() => toast('پاس ورڈ ری سیٹ کرنے کا لنک آپ کے Email پر بھیج دیا گیا ہے۔'))
+      .catch(error => toast('Reset Error: ' + error.message));
     return;
   }
 
@@ -1849,9 +1872,9 @@ window.lpanel=(function(old){return function(k){
     getAuth,
     createUserWithEmailAndPassword,
     signInWithEmailAndPassword,
+    sendPasswordResetEmail,
     GoogleAuthProvider,
-    signInWithPopup,
-    onAuthStateChanged
+    signInWithPopup
 } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 
   import { getFirestore } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
@@ -1881,6 +1904,10 @@ window.duaFirebaseEmailLogin = async (email, password) => {
   return result.user;
 };
 
+window.duaFirebasePasswordReset = async (email) => {
+  return await sendPasswordResetEmail(auth, email);
+};
+
 window.duaFirebaseGoogleLogin = async () => {
   const provider = new GoogleAuthProvider();
   const result = await signInWithPopup(auth, provider);
@@ -1889,41 +1916,6 @@ window.duaFirebaseGoogleLogin = async () => {
 
 
   window.duaFirebase = { app, auth, db };
-
-  // Cloudflare API connection (Firebase Modular SDK)
-  const DUA_API_URL = "https://dua-earning-api.umaidgulzar.workers.dev";
-
-  window.duaCloudflareAPI = async (path, options = {}) => {
-    const user = auth.currentUser;
-    if (!user) throw new Error("Please login first");
-
-    const token = await user.getIdToken();
-    const response = await fetch(DUA_API_URL + path, {
-      method: options.method || "GET",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": "Bearer " + token
-      },
-      body: options.body ? JSON.stringify(options.body) : undefined
-    });
-
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.error || "Cloudflare API Error");
-    return data;
-  };
-
-  onAuthStateChanged(auth, async (user) => {
-    if (!user) return;
-    try {
-      const result = await window.duaCloudflareAPI("/me");
-      console.log("Cloudflare Connected:", result);
-      console.log("User Wallet:", result.account);
-      window.duaCloudflareAccount = result.account;
-      window.dispatchEvent(new CustomEvent("dua-cloudflare-wallet", { detail: result }));
-    } catch (error) {
-      console.error("Cloudflare Error:", error.message);
-    }
-  });
 
   console.log("Firebase Email Authentication Ready!");
 </script>
