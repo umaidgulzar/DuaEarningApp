@@ -621,8 +621,6 @@ html body .jt,html body .js{display:block;background:none!important;-webkit-back
 html body .jt{text-shadow:0 2px 12px rgba(0,0,0,.4)!important;-webkit-text-stroke:0}
 html body .js{-webkit-text-fill-color:rgba(255,255,255,.92);text-shadow:0 1px 6px rgba(0,0,0,.35)!important}
 html body #s-join .jt{-webkit-text-stroke:.6px #fff}
-
-.pcard .demo-tag{position:absolute;top:26px;z-index:3;padding:6px 14px;border-radius:999px;background:#ffd27a;color:#4a2b00;font-weight:800;font-size:15px;letter-spacing:.5px;box-shadow:0 2px 8px rgba(0,0,0,.35);transform:rotate(-8deg)}.pcard .demo-l{left:12px}.pcard .demo-r{right:12px;transform:rotate(8deg)}
 </style>
 <style id="v15">
 /* v15: animated game icons, animated register background, animated sign-in/up tabs, location line */
@@ -1158,7 +1156,7 @@ function profile(){const el=$('#pf');if(!el)return;
  const svB=((prof.pay||{}).bank)||{};if(pm==='bank'&&(psec===1||(svB.no&&psec!==2)))pbk=svB.bank||pbk;
  const d=(psec===2&&pfresh)?{}:((prof.pay||{})[pm]||{});
  const pay=pm==='bank'?`<div class="selv">🏦 ${pbk?esc(pbk):u('اوپر سے بینک چنیں','Pick a bank above')}</div><input type="hidden" id="p1" value="${esc(pbk)}">`+fl('p2',t('f_iban'),d.no,'text',1):fl('p2',pm==='jazz'?t('f_jn'):pm==='easy'?t('f_en'):u(pm+' نمبر',pm+' number'),d.no,'text',1);
- el.innerHTML=`<div class="pcard">${(/^g:/.test(mob)||String(mob).includes("@"))?"":`<span class="demo-tag demo-l">${u("ڈیمو","DEMO")}</span><span class="demo-tag demo-r">${u("ٹیسٹنگ","TESTING")}</span>`}<label class="av" for="pic">${prof.pic?`<img src="${prof.pic}" alt="">`:'👤'}<span class="cam" aria-hidden="true">📷</span></label><input id="pic" type="file" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none" aria-label="${u('تصویر بدلیں','Change photo')}"><div class="pname">${esc(prof.name||u('نیا صارف','New user'))}</div><div class="pid"><bdi dir="ltr">ID: ${idOf(mob)}</bdi></div><div style="color:#D5ECE8"><bdi dir="ltr">${mob}</bdi> · <bdi dir="ltr">${myCode()}</bdi></div><div style="margin-top:6px;font-weight:700">⭐ ${pts} ${u('پوائنٹ','points')}</div><div class="row" style="justify-content:center;margin-top:10px"><button class="btn2 pbtn" id="picb" type="button">📷 ${u('تصویر بدلیں','Change photo')}</button><button class="btn2 pbtn" id="emob" type="button">😀 ${u('ایموجی چنیں','Pick emoji')}</button></div><div id="emg" class="emg" hidden>${['😎','🦁','🐯','🦊','🐼','🦄','🚀','⭐','🌙','🕌','🌸','⚽','🎮','👑','🔥','💎'].map(x=>`<button type="button" class="emi" data-emo="${x}">${x}</button>`).join('')}</div></div>
+ el.innerHTML=`<div class="pcard"><label class="av" for="pic">${prof.pic?`<img src="${prof.pic}" alt="">`:'👤'}<span class="cam" aria-hidden="true">📷</span></label><input id="pic" type="file" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none" aria-label="${u('تصویر بدلیں','Change photo')}"><div class="pname">${esc(prof.name||u('نیا صارف','New user'))}</div><div class="pid"><bdi dir="ltr">ID: ${idOf(mob)}</bdi></div><div style="color:#D5ECE8"><bdi dir="ltr">${mob}</bdi> · <bdi dir="ltr">${myCode()}</bdi></div><div style="margin-top:6px;font-weight:700">⭐ ${pts} ${u('پوائنٹ','points')}</div><div class="row" style="justify-content:center;margin-top:10px"><button class="btn2 pbtn" id="picb" type="button">📷 ${u('تصویر بدلیں','Change photo')}</button><button class="btn2 pbtn" id="emob" type="button">😀 ${u('ایموجی چنیں','Pick emoji')}</button></div><div id="emg" class="emg" hidden>${['😎','🦁','🐯','🦊','🐼','🦄','🚀','⭐','🌙','🕌','🌸','⚽','🎮','👑','🔥','💎'].map(x=>`<button type="button" class="emi" data-emo="${x}">${x}</button>`).join('')}</div></div>
  <div class="card inv"><h3>🎁 ${u('آپ کا ریفرل کوڈ','Your referral code')}</h3><div class="code">${myCode()}</div><p class="mut">${u('اپنا کوڈ اپنے دوستوں کے ساتھ شیئر کریں اور بونس پائیں۔<br>ہر ریفرل کوڈ پر پائیں 500 پوائنٹ۔','Share your code with your friends and get a bonus.<br>Get 500 points on every referral code.')}</p><div class="row"><a class="btn wa-share" href="${waHref()}" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">${u('ریفرل لنک لینے کے لیے اس بٹن پر پریس کریں','Press this button to get the referral link')}</a></div></div>
  <div class="card"><h3>${u('اکاؤنٹ کی معلومات','Account details')}</h3>${fl('pn',t('f_name'),prof.name)}${fl('pu',u('یوزر نیم','Username'),prof.user,'text',1)}<div class="mut"><bdi dir="ltr">ID: ${idOf(mob)}</bdi> · ${u('آئی ڈی تبدیل نہیں ہوتی۔','The ID cannot be changed.')}</div><div class="row"><button class="btn" id="psv1">${u('محفوظ کریں','Save')}</button></div></div>
  <div class="card"><h3>${u('ادائیگی کا طریقہ','Payment method')}</h3><div class="pay2"><button class="chip" data-ptab="wd" aria-pressed="${ptab==='wd'}">💸 ${u('وڈرا','Withdraw')}</button><button class="chip" data-ptab="dep" aria-pressed="${ptab==='dep'}">💰 ${u('ڈپازٹ','Deposit')}</button></div>${ptab==='dep'?pdep():`${wdrop('p',pm==='jazz'?'JazzCash':pm==='easy'?'Easypaisa':pm,DD.p,'data-pm',w=>w==='JazzCash'?'jazz':w==='Easypaisa'?'easy':w,pm&&pm!=='bank')}${bdrop('pb',pbk,DD.pb,'data-pbk',pm==='bank')}${pm?plock(pay+fl('p3',t('f_acc'),d.name),d)+pbtn(d):`<div class="mut">${u('اوپر سے والٹ یا بینک چنیں۔','Pick a wallet or a bank above.')}</div>`}`}${pforgot()}</div>
@@ -1346,15 +1344,7 @@ function join(){const _jl=document.getElementById('jlg');if(_jl&&!_jl.getAttribu
  else if(jstep===1)h=`<div class="mut">${t('st')} 1/3</div>`+fld('a1','f_mob','text',1)+`<button class="btn" id="go">${t('b_send')}</button>`;
  else if(jstep===2)h=`<div class="mut">${t('st')} 2/3</div>`+`<div class="card" style="text-align:center"><div class="mut">${t('otp_demo')}</div><div class="code">${otp}</div></div>`+fld('a1','f_otp','text',1)+`<button class="btn" id="go">${t('b_verify')}</button>`;
  else h=`<div class="mut">${t('st')} 3/3</div>`+fld('a1','f_name')+fld('a2','f_pw','password')+secUI()+fld('a3','f_ref','text',1)+`<p class="mut">${u('ریفرل کوڈ اختیاری ہے۔ دوست کے لنک سے آئیں تو خود لگ جاتا ہے، ورنہ خالی چھوڑ دیں۔ رجسٹر ہوتے ہی آپ کا اپنا کوڈ والیٹ میں خود بخود نظر آئے گا۔','The code is optional. It fills in by itself if you came from a friend link, otherwise leave it empty. Your own code appears automatically in your Wallet right after you register.')}</p><div class="card" style="text-align:center"><div class="mut">${u('کوئی کوڈ نہیں ہے؟ یہ شروعاتی کوڈ استعمال کریں:','No code? Use this starter code:')}</div><div class="code">DUA-START1</div></div><button class="btn" id="go">${t('b_create')}</button>`;
- $('#jf').innerHTML=h;
- if(jtab==='in'||jtab==='up'){
-   const demoNote=document.createElement('div');
-   demoNote.className='card';
-   demoNote.style.cssText='margin:0 0 12px;padding:12px;border:1px solid #d69e36;background:rgba(214,158,54,.10);text-align:center';
-   demoNote.innerHTML='<div style="font-weight:700;color:#ffd27a">'+u('موبائل نمبر سے اکاؤنٹ بنانا صرف ایک ڈیمو ہے۔ اگر آپ واقعی کمائی کرنا چاہتے ہیں تو Gmail سے سائن اپ کریں۔','Creating an Account using a Mobile Number is just a demo; if you Genuinely Want to Earn, Sign up Using Gmail.')+'</div>';
-   $('#jf').insertBefore(demoNote,$('#jf').firstChild);
- }
- try{joinEnh()}catch(e){}try{gUI()}catch(e){}}
+ $('#jf').innerHTML=h;try{joinEnh()}catch(e){}try{gUI()}catch(e){}}
 
 if (jtab === 'in') {
   $('#jf').insertAdjacentHTML('beforeend', `
@@ -1363,7 +1353,6 @@ if (jtab === 'in') {
       <input id="duaEmailLogin" type="email" placeholder="Email Address" style="width:100%;padding:12px;margin:8px 0">
       <input id="duaEmailLoginPassword" type="password" placeholder="Password" style="width:100%;padding:12px;margin:8px 0">
       <button class="btn" id="duaEmailLoginBtn" type="button">Email سے Login</button>
-      <button class="btn" id="duaEmailResetBtn" type="button" style="margin-top:8px;background:transparent;border:1px solid currentColor">پاس ورڈ بھول گئے؟ Reset Password</button>
     </div>
   `);
 }
@@ -1586,17 +1575,6 @@ document.addEventListener('click', async function(e) {
       .then(user => emailDone(user))
       .catch(error => toast('Signup Error: ' + error.message));
 
-    return;
-  }
-
-  // Password reset using Firebase Authentication email link
-  if (target.closest('#duaEmailResetBtn')) {
-    const email = document.getElementById('duaEmailLogin')?.value.trim();
-    if (!email || !email.includes('@')) return toast('پہلے اپنا درست Email لکھیں۔');
-    if (!window.duaFirebasePasswordReset) return toast('Firebase ابھی تیار نہیں۔');
-    window.duaFirebasePasswordReset(email)
-      .then(() => toast('پاس ورڈ ری سیٹ کرنے کا لنک آپ کے Email پر بھیج دیا گیا ہے۔'))
-      .catch(error => toast('Reset Error: ' + error.message));
     return;
   }
 
@@ -1871,9 +1849,9 @@ window.lpanel=(function(old){return function(k){
     getAuth,
     createUserWithEmailAndPassword,
     signInWithEmailAndPassword,
-    sendPasswordResetEmail,
     GoogleAuthProvider,
-    signInWithPopup
+    signInWithPopup,
+    onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 
   import { getFirestore } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
@@ -1903,10 +1881,6 @@ window.duaFirebaseEmailLogin = async (email, password) => {
   return result.user;
 };
 
-window.duaFirebasePasswordReset = async (email) => {
-  return await sendPasswordResetEmail(auth, email);
-};
-
 window.duaFirebaseGoogleLogin = async () => {
   const provider = new GoogleAuthProvider();
   const result = await signInWithPopup(auth, provider);
@@ -1915,6 +1889,41 @@ window.duaFirebaseGoogleLogin = async () => {
 
 
   window.duaFirebase = { app, auth, db };
+
+  // Cloudflare API connection (Firebase Modular SDK)
+  const DUA_API_URL = "https://dua-earning-api.umaidgulzar.workers.dev";
+
+  window.duaCloudflareAPI = async (path, options = {}) => {
+    const user = auth.currentUser;
+    if (!user) throw new Error("Please login first");
+
+    const token = await user.getIdToken();
+    const response = await fetch(DUA_API_URL + path, {
+      method: options.method || "GET",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + token
+      },
+      body: options.body ? JSON.stringify(options.body) : undefined
+    });
+
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Cloudflare API Error");
+    return data;
+  };
+
+  onAuthStateChanged(auth, async (user) => {
+    if (!user) return;
+    try {
+      const result = await window.duaCloudflareAPI("/me");
+      console.log("Cloudflare Connected:", result);
+      console.log("User Wallet:", result.account);
+      window.duaCloudflareAccount = result.account;
+      window.dispatchEvent(new CustomEvent("dua-cloudflare-wallet", { detail: result }));
+    } catch (error) {
+      console.error("Cloudflare Error:", error.message);
+    }
+  });
 
   console.log("Firebase Email Authentication Ready!");
 </script>
