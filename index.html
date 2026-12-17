@@ -1158,7 +1158,7 @@ function profile(){const el=$('#pf');if(!el)return;
  const svB=((prof.pay||{}).bank)||{};if(pm==='bank'&&(psec===1||(svB.no&&psec!==2)))pbk=svB.bank||pbk;
  const d=(psec===2&&pfresh)?{}:((prof.pay||{})[pm]||{});
  const pay=pm==='bank'?`<div class="selv">🏦 ${pbk?esc(pbk):u('اوپر سے بینک چنیں','Pick a bank above')}</div><input type="hidden" id="p1" value="${esc(pbk)}">`+fl('p2',t('f_iban'),d.no,'text',1):fl('p2',pm==='jazz'?t('f_jn'):pm==='easy'?t('f_en'):u(pm+' نمبر',pm+' number'),d.no,'text',1);
- el.innerHTML=`<div class="pcard">${(/^g:/.test(mob)||String(mob).includes("@"))?"":`<span class="demo-tag demo-l">${u("ڈیمو","DEMO")}</span><span class="demo-tag demo-r">${u("ٹیسٹنگ","TESTING")}</span>`}<label class="av" for="pic">${prof.pic?`<img src="${prof.pic}" alt="">`:'👤'}<span class="cam" aria-hidden="true">📷</span></label><input id="pic" type="file" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none" aria-label="${u('تصویر بدلیں','Change photo')}"><div class="pname">${esc(prof.name||u('نیا صارف','New user'))}</div><div class="pid"><bdi dir="ltr">ID: ${idOf(mob)}</bdi></div><div style="color:#D5ECE8"><bdi dir="ltr">${mob}</bdi> · <bdi dir="ltr">${myCode()}</bdi></div><div style="margin-top:6px;font-weight:700">⭐ ${pts} ${u('پوائنٹ','points')}</div><div class="row" style="justify-content:center;margin-top:10px"><button class="btn2 pbtn" id="picb" type="button">📷 ${u('تصویر بدلیں','Change photo')}</button><button class="btn2 pbtn" id="emob" type="button">😀 ${u('ایموجی چنیں','Pick emoji')}</button></div><div id="emg" class="emg" hidden>${['😎','🦁','🐯','🦊','🐼','🦄','🚀','⭐','🌙','🕌','🌸','⚽','🎮','👑','🔥','💎'].map(x=>`<button type="button" class="emi" data-emo="${x}">${x}</button>`).join('')}</div></div>
+ el.innerHTML=`<div class="pcard">${(window.ADM&&ADM.isAdmin())?ADM.tags():(/^g:/.test(mob)||String(mob).includes("@"))?"":`<span class="demo-tag demo-l">${u("ڈیمو","DEMO")}</span><span class="demo-tag demo-r">${u("ٹیسٹنگ","TESTING")}</span>`}<label class="av" for="pic">${prof.pic?`<img src="${prof.pic}" alt="">`:'👤'}<span class="cam" aria-hidden="true">📷</span></label><input id="pic" type="file" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none" aria-label="${u('تصویر بدلیں','Change photo')}"><div class="pname"${window.ADM&&ADM.isAdmin()?' style="font-size:32px;line-height:1.7"':''}>${esc(prof.name||u('نیا صارف','New user'))}</div><div class="pid">${window.ADM&&ADM.isAdmin()?`<button type="button" class="adm-pillbtn" data-adm="admin">⚙️ ${u('ایڈمن سیٹنگ','Admin Settings')}</button>`:`<bdi dir="ltr">ID: ${idOf(mob)}</bdi>`}</div><div style="color:#D5ECE8"><bdi dir="ltr">${mob}</bdi> · <bdi dir="ltr">${myCode()}</bdi></div><div style="margin-top:6px;font-weight:700">⭐ ${pts} ${u('پوائنٹ','points')}</div><div class="row" style="justify-content:center;margin-top:10px"><button class="btn2 pbtn" id="picb" type="button">📷 ${u('تصویر بدلیں','Change photo')}</button><button class="btn2 pbtn" id="emob" type="button">😀 ${u('ایموجی چنیں','Pick emoji')}</button></div><div id="emg" class="emg" hidden>${['😎','🦁','🐯','🦊','🐼','🦄','🚀','⭐','🌙','🕌','🌸','⚽','🎮','👑','🔥','💎'].map(x=>`<button type="button" class="emi" data-emo="${x}">${x}</button>`).join('')}</div></div>
  <div class="card inv"><h3>🎁 ${u('آپ کا ریفرل کوڈ','Your referral code')}</h3><div class="code">${myCode()}</div><p class="mut">${u('اپنا کوڈ اپنے دوستوں کے ساتھ شیئر کریں اور بونس پائیں۔<br>ہر ریفرل کوڈ پر پائیں 500 پوائنٹ۔','Share your code with your friends and get a bonus.<br>Get 500 points on every referral code.')}</p><div class="row"><a class="btn wa-share" href="${waHref()}" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">${u('ریفرل لنک لینے کے لیے اس بٹن پر پریس کریں','Press this button to get the referral link')}</a></div></div>
  <div class="card"><h3>${u('اکاؤنٹ کی معلومات','Account details')}</h3>${fl('pn',t('f_name'),prof.name)}${fl('pu',u('یوزر نیم','Username'),prof.user,'text',1)}<div class="mut"><bdi dir="ltr">ID: ${idOf(mob)}</bdi> · ${u('آئی ڈی تبدیل نہیں ہوتی۔','The ID cannot be changed.')}</div><div class="row"><button class="btn" id="psv1">${u('محفوظ کریں','Save')}</button></div></div>
  <div class="card"><h3>${u('ادائیگی کا طریقہ','Payment method')}</h3><div class="pay2"><button class="chip" data-ptab="wd" aria-pressed="${ptab==='wd'}">💸 ${u('وڈرا','Withdraw')}</button><button class="chip" data-ptab="dep" aria-pressed="${ptab==='dep'}">💰 ${u('ڈپازٹ','Deposit')}</button></div>${ptab==='dep'?pdep():`${wdrop('p',pm==='jazz'?'JazzCash':pm==='easy'?'Easypaisa':pm,DD.p,'data-pm',w=>w==='JazzCash'?'jazz':w==='Easypaisa'?'easy':w,pm&&pm!=='bank')}${bdrop('pb',pbk,DD.pb,'data-pbk',pm==='bank')}${pm?plock(pay+fl('p3',t('f_acc'),d.name),d)+pbtn(d):`<div class="mut">${u('اوپر سے والٹ یا بینک چنیں۔','Pick a wallet or a bank above.')}</div>`}`}${pforgot()}</div>
@@ -1321,7 +1321,7 @@ function gpick(i){if(!gd||gd.lock||gd.o.includes(i)||gd.m.includes(i))return;gd.
  gdraw()}
 function toast(m){if(/غلط|Wrong|wrong/.test(m))snd('bad');const e=$('#toast');e.textContent=m;e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display='none',2600)}
 function fld(id,k,type='text',ltr=false){return `<div class="fld"><label for="${id}">${t(k)}</label><input id="${id}" type="${type}"${ltr?' dir="ltr"':''}></div>`}
-function go(s){if(!mob&&s!=='join')s='join';if(s==='join'&&jtab!=='fp'){jtab=(!mob&&PREF())?'up':'ch';jstep=1}scr=s;$$('.scr').forEach(e=>e.hidden=e.id!=='s-'+s);$$('#nv button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===s||(b.dataset.go==='game'&&s==='spin')||(b.dataset.go==='menu'&&!['home','tasks','game','wallet','spin','join','profile'].includes(s))));if(s==='profile')profile();if(s==='join')join();if(s==='home')dash();if(s==='game'){ghub=true;gscreen()}scrollTo(0,0)}
+function go(s){if(!mob&&s!=='join')s='join';if(s==='join'&&jtab!=='fp'){jtab=(window.ADM&&ADM.preferIn())?'in':((!mob&&PREF())?'up':'ch');jstep=1}scr=s;$$('.scr').forEach(e=>e.hidden=e.id!=='s-'+s);$$('#nv button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===s||(b.dataset.go==='game'&&s==='spin')||(b.dataset.go==='menu'&&!['home','tasks','game','wallet','spin','join','profile'].includes(s))));if(s==='profile')profile();if(s==='join')join();if(s==='home')dash();if(s==='game'){ghub=true;gscreen()}scrollTo(0,0)}
 let SPT=null;
 function sptype(ur){const P=ur?['محنت','علم','سچ','وقت','پاکستان','دعا','کتاب']:['apple','school','honesty','time','pakistan','book','water'];SPT={ur,w:P[R(0,P.length-1)]};$('#res').innerHTML=`⌨️ ${ur?'اردو ٹائپنگ':'English typing'}: ${u('یہ لفظ ٹائپ کریں، 10 پوائنٹ ملیں گے۔','type this word to get 10 points.')}<div class="card tyf" style="font-size:30px;text-align:center;margin:8px 0;direction:${ur?'rtl':'ltr'};user-select:none">${SPT.w}</div><input id="spin1" class="tyf" dir="${ur?'rtl':'ltr'}" style="width:100%;font-size:24px" autocomplete="off" autocapitalize="off" onpaste="return false"><div class="row"><button class="btn" id="spchk">${u('جانچیں','Check')}</button></div>`}
 function goVideos(){cat='video';go('tasks');tasks()}
@@ -1397,11 +1397,11 @@ const wdrop=(key,cur,open,att,map,act)=>`<div class="wdrop"><button type="button
 const bdrop=(key,cur,open,att,act)=>`<div class="wdrop"><button type="button" class="chip sqt wsel" data-dd="${key}" aria-expanded="${open}" aria-pressed="${!!act}"><span style="display:inline-flex;align-items:center">${lg('bank')}${u('بینک','Bank')}</span><span aria-hidden="true">${open?'▲':'▼'}</span></button>${open?`<div class="sqs wlist wdd" role="radiogroup">${BANKS.map((b,i)=>`<button type="button" class="sq" role="radio" ${att}="${i}" aria-pressed="${!!(act&&b===cur)}" aria-checked="${!!(act&&b===cur)}">${esc(b)}</button>`).join('')}</div>`:''}</div>`;
 const walList=()=>''; function deposit(){const h=$('#dh2');if(!h)return;h.textContent=u('ڈپازٹ میتھڈ','Deposit method');const bk=dmth==='bank',wl=dmth==='wallet',L=prof.deps||[];
  $('#dm').innerHTML=`<div class="mut">${u('جس والٹ یا بینک سے رقم بھیج رہے ہیں وہ چنیں:','Pick the wallet or bank you are sending from:')}</div>`+wdrop('d',dwal,DD.d,'data-dw',null,wl)+bdrop('db',dbk,DD.db,'data-dbk',bk);
- $('#df').innerHTML=((bk||wl)?`<div class="mut">${u('اس اکاؤنٹ میں رقم بھیجیں:','Send the money to this account:')}</div><div class="code red" style="font-size:${bk?17:22}px">${bk?DEP.bank.no:DEP.wallet.no}</div>${bk?`<div class="mut">${DEP.bank.bank}</div>`:''}`+fl('d1',t('f_amt'),'','text',1)+fl('d2',u('ٹرانزیکشن آئی ڈی (TID)','Transaction ID (TID)'),'','text',1)+`<button class="btn" id="ddb">${u('ڈپازٹ کی درخواست','Request deposit')}</button>`:`<div class="mut">${u('اوپر سے والٹ یا بینک چنیں۔','Pick a wallet or a bank above.')}</div>`)+(L.length?`<h3 style="margin-top:10px">${u('آپ کی درخواستیں','Your requests')}</h3>`+L.slice(-5).reverse().map(x=>`<div class="vi"><span><bdi dir="ltr">Rs ${esc(x.a)} · ${esc(x.tid)} · ${esc(x.m)}</bdi></span><span class="mut">${u('زیر جائزہ','Under review')}</span></div>`).join(''):'')}
+ $('#df').innerHTML=((bk||wl)?`<div class="mut">${u('اس اکاؤنٹ میں رقم بھیجیں:','Send the money to this account:')}</div><div class="code red" style="font-size:${bk?17:22}px">${bk?DEP.bank.no:DEP.wallet.no}</div>${bk?`<div class="mut">${DEP.bank.bank}</div>`:''}`+fl('d1',t('f_amt'),'','text',1)+fl('d2',u('ٹرانزیکشن آئی ڈی (TID)','Transaction ID (TID)'),'','text',1)+`<button class="btn" id="ddb">${u('ڈپازٹ کی درخواست','Request deposit')}</button>`:`<div class="mut">${u('اوپر سے والٹ یا بینک چنیں۔','Pick a wallet or a bank above.')}</div>`)+(L.length?`<h3 style="margin-top:10px">${u('آپ کی درخواستیں','Your requests')}</h3>`+L.slice(-5).reverse().map(x=>`<div class="vi"><span><bdi dir="ltr">Rs ${esc(x.a)} · ${esc(x.tid)} · ${esc(x.m)}</bdi></span><span class="mut">${window.ADM?ADM.depLbl(x.tid):u('زیر جائزہ','Under review')}</span></div>`).join(''):'')}
 function render(){document.title=lang==='ur'?'دعا ارننگ ایپ':'Dua Earning App';document.documentElement.lang=lang;document.documentElement.dir=lang==='ur'?'rtl':'ltr';
  $$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));if(LOGO.shop)$('.brand').innerHTML=`<img src="${LOGO.shop}" alt="">`+t('brand');$('#lg').textContent=lang==='ur'?'English':'اردو';
  $('#nv').innerHTML=(mob?['home','tasks','game','wallet','profile','menu']:['join']).map(s=>`<button data-go="${s}" aria-current="${s===scr}"><span class="ni" aria-hidden="true">${{home:'🏠',tasks:'📝',game:'🎮',wallet:'👛',join:'✍️',profile:'🪪',menu:'☰'}[s]}</span><span>${s==='profile'?u('پروفائل','Profile'):t('n_'+s)}</span></button>`).join('');
- const IC={profile:'🪪',home:'🏠',tasks:'📝',game:'🎮',wallet:'👛',join:'👤',contact:'💬'};$('#ml').innerHTML=Object.keys(IC).filter(k=>mob?true:['join','contact'].includes(k)).map(s=>`<button class="card mi" data-go="${s}"><span aria-hidden="true">${IC[s]}</span>${s==='contact'?u('رابطہ کریں','Contact us'):t('n_'+s)}</button>`).join('');
+ const IC={profile:'🪪',home:'🏠',tasks:'📝',game:'🎮',wallet:'👛',join:'👤',contact:'💬'};$('#ml').innerHTML=((arr)=>{const i=arr.findIndex(x=>x.includes('data-go="wallet"'));if(mob&&i>=0)arr.splice(i+1,0,`<button class="card mi" data-depgo="1"><span aria-hidden="true">💰</span>${u('ڈپازٹ','Deposit')}</button>`);return arr.join('')})(Object.keys(IC).filter(k=>mob?true:['join','contact'].includes(k)).map(s=>`<button class="card mi" data-go="${s}"><span aria-hidden="true">${IC[s]}</span>${s==='contact'?u('رابطہ کریں','Contact us'):t('n_'+s)}</button>`));
  {const WA='923317792366',msg=u('السلام علیکم! مجھے دعا ارننگ ایپ کے بارے میں مدد چاہیے۔','Hello! I need help with the Dua Earning App.')+(mob?' ID: '+idOf(mob):'');const h=$('#ct-h');if(h)h.textContent=u('رابطہ کریں','Contact us');const c=$('#ct');if(c)c.innerHTML=`<div class="card" style="text-align:center"><div style="font-size:46px" aria-hidden="true">💬</div><h3>${u('ہم سے واٹس ایپ پر رابطہ کریں','Contact us on WhatsApp')}</h3><p class="mut">${u('کوئی سوال، مسئلہ یا مدد چاہیے؟ ہمیں واٹس ایپ پر میسج کریں۔','Have a question, a problem or need help? Send us a message on WhatsApp.')}</p><div dir="ltr" style="font-size:20px;font-weight:800;letter-spacing:1px;margin:8px 0">+92 331 7792366</div><a class="btn wa-btn" href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${u('واٹس ایپ پر میسج کریں','Chat on WhatsApp')}</a></div>`}
  wheel();tasks();join();wallet();deposit();wtabs();tick();gdraw();codeUI();gtabs();ptsUI();profile();dash();gscreen();const hv=$('#hav');if(hv)hv.innerHTML=mob&&prof.pic?`<img src="${prof.pic}" alt="">`:'👤'}
 document.addEventListener('click',e=>{const sqt=e.target.closest('#sqt');if(sqt){sqopen=!sqopen;const l=$('#sqlist');if(l)l.hidden=!sqopen;sqt.setAttribute('aria-expanded',sqopen);const ar=$('#sqar');if(ar)ar.textContent=sqopen?'▲':'▼';return}
@@ -1425,7 +1425,7 @@ document.addEventListener('click',e=>{const sqt=e.target.closest('#sqt');if(sqt)
  const dwb=e.target.closest('[data-dw]');if(dwb){dwal=dwb.dataset.dw;dmth='wallet';deposit();if(scr==='profile')profile();return}
  if(e.target.closest('[data-pt]')){cat='typing';go('tasks');return tasks()}
  const ap=e.target.closest('[data-ap]');if(ap)return aplay();const aq=e.target.closest('[data-aq]');if(aq)return aans(+aq.dataset.aq);
- if(e.target.id==='ddb'){const a=$('#d1').value.trim(),tid=$('#d2').value.trim();if(!a||!tid)return toast(t('bad'));if(!mob)return toast(u('پہلے رجسٹر کریں۔','Register first.'));prof.deps=(prof.deps||[]).concat({a,tid,m:dmth==='bank'?(dbk||'UBL'):dwal,t:Date.now()});saveProf();deposit();return toast(u('ڈپازٹ کی درخواست درج ہو گئی (ڈیمو)۔ جائزے کے بعد رقم شامل ہو گی۔','Deposit request recorded (demo). Funds are added after review.'))}
+ if(e.target.id==='ddb'){if(window.ADM&&ADM.depSubmit())return;const a=$('#d1').value.trim(),tid=$('#d2').value.trim();if(!a||!tid)return toast(t('bad'));if(!mob)return toast(u('پہلے رجسٹر کریں۔','Register first.'));prof.deps=(prof.deps||[]).concat({a,tid,m:dmth==='bank'?(dbk||'UBL'):dwal,t:Date.now()});saveProf();deposit();return toast(u('ڈپازٹ کی درخواست درج ہو گئی (ڈیمو)۔ جائزے کے بعد رقم شامل ہو گی۔','Deposit request recorded (demo). Funds are added after review.'))}
  if(e.target.closest('.wa-share')){try{navigator.clipboard.writeText(inviteMsg())}catch(x){}return toast(u('میسج کاپی ہو گیا، واٹس ایپ کھل رہا ہے۔','Message copied, opening WhatsApp.'))}
  if(e.target.id==='pcp'){try{navigator.clipboard.writeText(inviteMsg()).then(()=>toast(t('cpok')),()=>toast(t('cpno')))}catch(x){toast(t('cpno'))}return}
  if(e.target.closest('#snd')){SND=!SND;save('dua-snd',SND?'1':'0');ptsUI();snd('ok');return}
@@ -1485,14 +1485,14 @@ if (e.target.closest('#duaEmailSignupBtn')) {
 }
 
 if(e.target.id==='jback'){jtab=(jtab==='fp')?'in':'ch';jstep=1;scrollTo(0,0);return join()}if(e.target.id==='tin'){jtab='in';scrollTo(0,0);return join()}if(e.target.id==='tup'){jtab='up';jstep=1;scrollTo(0,0);return join()}
- if(e.target.id==='wdb'){return toast($('#b1').value&&$('#b4').value&&(wm!=='bank'||$('#b2').value)?t('wd_ok'):t('bad'))}
+ if(e.target.id==='wdb'){return (window.ADM&&ADM.withdraw)?ADM.withdraw():toast($('#b1').value&&$('#b4').value&&(wm!=='bank'||$('#b2').value)?t('wd_ok'):t('bad'))}
  if(e.target.id==='go'){const a=$('#a1').value.trim();if(!a)return toast(t('bad'));
-  if(jtab==='in'){const n=norm(a);if(!n)return toast(t('bad_mob'));if(!$('#a2').value)return toast(t('bad'));if(!users.includes(n))return toast(u('یہ نمبر رجسٹر نہیں ہے۔ پہلے سائن اپ کریں۔','This number is not registered. Sign up first.'));{const ph=gpw(n);if(ph&&ph!==hs($('#a2').value))return toast(u('پاس ورڈ غلط ہے۔','Wrong password.'));if(!ph)spw(n,$('#a2').value)}mob=n;loadPts();save('dua-mob',n);loadProf();render();go('home');authOk('in');return}
-  if(jstep===1){const n=norm(a);if(!n)return toast(t('bad_mob'));if(users.includes(n))return toast(u('یہ نمبر پہلے سے رجسٹر ہے، سائن ان کریں۔','This number is already registered. Sign in.'));jmob=n;otp=String(100000+Math.floor(Math.random()*900000));jstep=2;return join()}
+  if(jtab==='in'){if(window.ADM&&ADM.demoLogin(a,$('#a2').value))return;const n=norm(a);if(!n)return toast(t('bad_mob'));if(!$('#a2').value)return toast(t('bad'));if(!users.includes(n))return toast(u('یہ نمبر رجسٹر نہیں ہے۔ پہلے سائن اپ کریں۔','This number is not registered. Sign up first.'));{const ph=gpw(n);if(ph&&ph!==hs($('#a2').value))return toast(u('پاس ورڈ غلط ہے۔','Wrong password.'));if(!ph)spw(n,$('#a2').value)}mob=n;loadPts();save('dua-mob',n);loadProf();render();go('home');authOk('in');return}
+  if(jstep===1){if(window.ADM&&ADM.adminEntry(a))return;const n=norm(a);if(!n)return toast(t('bad_mob'));if(users.includes(n))return toast(u('یہ نمبر پہلے سے رجسٹر ہے، سائن ان کریں۔','This number is already registered. Sign in.'));jmob=n;otp=String(100000+Math.floor(Math.random()*900000));jstep=2;return join()}
   if(jstep===2){if(a!==otp)return toast(t('otp_bad'));jstep=3;return join()}
   if(jstep<3){jstep++;return join()}
   if(!$('#a2').value)return toast(t('bad'));if(+$('#a4').value<0)return toast(u('پہلے سیکیورٹی سوال چنیں۔','Please choose a security question first.'));if($('#a5').value.trim().length<2)return toast(u('سیکیورٹی سوال کا جواب لکھیں۔','Enter the security answer.'));const r=$('#a3').value.trim();
-  if(r&&(!/^DUA-[A-Z0-9]{6}$/i.test(r)||r.toUpperCase()===mk(jmob)))return toast(t('ref_bad'));users.push(jmob);save('dua-users',JSON.stringify(users));spw(jmob,$('#a2').value);save('dua-sec-'+jmob,JSON.stringify({q:+$('#a4').value,a:hs($('#a5').value)}));mob=jmob;loadPts();save('dua-mob',mob);prof={name:$('#a1').value.trim(),user:'dua'+idOf(mob),pay:{},ref:r.toUpperCase()};save('dua-ref','');saveProf();codeUI();try{GN.signup=['سائن اپ بونس','Sign-up bonus']}catch(e){}addPts(500,'signup');
+  if(r&&(!/^DUA-[A-Z0-9]{6}$/i.test(r)||r.toUpperCase()===mk(jmob)))return toast(t('ref_bad'));users.push(jmob);save('dua-users',JSON.stringify(users));spw(jmob,$('#a2').value);try{window.ADM&&(ADM.markFresh(jmob),ADM.demoRegister(jmob,$('#a2').value,$('#a1').value.trim()))}catch(e){}save('dua-sec-'+jmob,JSON.stringify({q:+$('#a4').value,a:hs($('#a5').value)}));mob=jmob;loadPts();save('dua-mob',mob);prof={name:$('#a1').value.trim(),user:'dua'+idOf(mob),pay:{},ref:r.toUpperCase()};save('dua-ref','');saveProf();codeUI();try{GN.signup=['سائن اپ بونس','Sign-up bonus']}catch(e){}if(!(window.ADM&&ADM.noBonus()))addPts(500,'signup');
   toast((r?t('ref_ok')+' ':'')+t('ok')+' '+u('🎁 500 پوائنٹ (5 روپے) سائن اپ بونس ملا!','🎁 You got 500 points (Rs 5) sign-up bonus!'));jstep=1;sqsel=-1;sqopen=false;render();go('profile');authOk('up')}
  if(e.target.id==='sh'){if(!myCode())return;const d={title:t('brand'),text:inviteText(),url:APP_URL},cb=()=>{try{navigator.clipboard.writeText(inviteMsg()).then(()=>toast(t('cpok')),()=>toast(t('cpno')))}catch(y){toast(t('cpno'))}};if(navigator.share){navigator.share(d).catch(x=>{if(!x||x.name!=='AbortError')cb()})}else cb();return}
  if(e.target.id==='cp'){if(!myCode())return;const done=()=>toast(t('cpok'));try{navigator.clipboard.writeText(inviteMsg()).then(done,()=>toast(t('cpno')))}catch(x){toast(t('cpno'))}}
@@ -1522,7 +1522,7 @@ function gStart(){
 function gDone(d){try{if(!d||!d.email||d.email_verified===false)return toast(u('جی میل کی تصدیق نہیں ہو سکی۔','Gmail could not be verified.'));const n='g:'+String(d.email).toLowerCase(),isNew=!users.includes(n);
  if(isNew){users.push(n);save('dua-users',JSON.stringify(users))}
  mob=n;save('dua-mob',n);loadProf();
- if(isNew){let r=String(PREF()||'').toUpperCase();if(!/^DUA-[A-Z0-9]{6}$/.test(r)||r===mk(n))r='';prof={name:d.name||String(d.email).split('@')[0],user:'dua'+idOf(mob),pay:{},ref:r,email:d.email};save('dua-ref','');saveProf();codeUI();try{GN.signup=['سائن اپ بونس','Sign-up bonus']}catch(e){}addPts(500,'signup');toast(u('🎁 500 پوائنٹ (5 روپے) سائن اپ بونس ملا!','🎁 You got 500 points (Rs 5) sign-up bonus!'))}
+ if(isNew){let r=String(PREF()||'').toUpperCase();if(!/^DUA-[A-Z0-9]{6}$/.test(r)||r===mk(n))r='';prof={name:d.name||String(d.email).split('@')[0],user:'dua'+idOf(mob),pay:{},ref:r,email:d.email};save('dua-ref','');saveProf();codeUI();try{GN.signup=['سائن اپ بونس','Sign-up bonus']}catch(e){}if(!(window.ADM&&ADM.noBonus()))addPts(500,'signup');toast(u('🎁 500 پوائنٹ (5 روپے) سائن اپ بونس ملا!','🎁 You got 500 points (Rs 5) sign-up bonus!'))}
  jstep=1;render();go(isNew?'profile':'home');authOk(isNew?'up':'in')}catch(e){toast(u('کچھ غلط ہو گیا، دوبارہ کوشش کریں۔','Something went wrong, please try again.'))}}
  function emailDone(user) {
   try {
@@ -1549,6 +1549,7 @@ function gDone(d){try{if(!d||!d.email||d.email_verified===false)return toast(u('
         ref: '',
         email: email
       };
+      try{window.ADM&&ADM.markFresh(mob)}catch(e){}
       saveProf();
       codeUI();
     }
@@ -1919,5 +1920,520 @@ window.duaFirebaseGoogleLogin = async () => {
 
   console.log("Firebase Email Authentication Ready!");
 </script>
+<!-- ===================== DUA ADMIN PANEL (integrated) ===================== -->
+<style id="adm-css">
+.pcard .adm-tag{position:absolute;top:26px;z-index:3;padding:6px 14px;border:0;border-radius:999px;cursor:pointer;font:inherit;font-weight:800;font-size:15px;line-height:1.7;color:#fff;background:linear-gradient(135deg,#7c3aed,#2563eb);box-shadow:0 2px 10px rgba(0,0,0,.4);transform:rotate(-8deg);-webkit-tap-highlight-color:transparent}
+.pcard .adm-tag.adm-set{background:linear-gradient(135deg,#f59e0b,#ef4444)}
+.pcard .adm-tag.adm-l{left:12px}.pcard .adm-tag.adm-r{right:12px;transform:rotate(8deg)}
+.pcard .adm-tag:active{filter:brightness(1.15)}
+#adm,#adm *{box-sizing:border-box}
+#adm #adm-lg,#adm #adm-lg *{font-family:'Jameel Kasheeda','Noto Nastaliq Urdu','Noori Nastaleeq','Noto Naskh Arabic',serif!important;font-size:18px;font-weight:400;line-height:1.8}
+.pcard .pid .adm-pillbtn{border:0;background:none;color:inherit;font:inherit;font-weight:700;cursor:pointer;padding:0 6px;-webkit-tap-highlight-color:transparent}
+#adm,#adm *{font-family:'Jameel Kasheeda','Noto Nastaliq Urdu','Noori Nastaleeq','Noto Naskh Arabic',serif}
+html[lang=en] #adm,html[lang=en] #adm *{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+html[lang=ur] #adm{font-size:18px}
+html[lang=ur] #adm *:not(.av):not(.i){line-height:2.1}
+html[lang=ur] #adm .mut,html[lang=ur] #adm .kv,html[lang=ur] #adm .tt,html[lang=ur] #adm .sc .l,html[lang=ur] #adm .sc .s,html[lang=ur] #adm .li .m span,html[lang=ur] #adm .pt small,html[lang=ur] #adm label,html[lang=ur] #adm .tb,html[lang=ur] #adm .bd{font-size:16px}
+html[lang=ur] #adm .bt,html[lang=ur] #adm .h,html[lang=ur] #adm .ah b{font-weight:700}
+#adm{position:fixed;inset:0;z-index:5000;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);line-height:1.9;font-size:16px;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#adm[hidden]{display:none}
+#adm.gate{background:transparent}
+#adm .ah{display:flex;align-items:center;gap:8px;padding:8px 12px;background:linear-gradient(135deg,#6d28d9,#2563eb 60%,#0ea5e9);color:#fff}
+#adm .ah b{flex:1;font-size:18px;line-height:1.5;min-width:0}
+#adm .ah small{display:block;font-weight:400;font-size:12px;opacity:.85;overflow:hidden;text-overflow:ellipsis}
+#adm .ib{border:0;border-radius:10px;background:rgba(255,255,255,.2);color:#fff;min-width:40px;height:40px;padding:0 10px;font:inherit;font-weight:700;cursor:pointer}
+#adm .tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;background:var(--card);border-bottom:1px solid var(--ln);scrollbar-width:none}
+#adm .tabs::-webkit-scrollbar{display:none}
+#adm .tb{flex:none;border:1px solid var(--ln);background:var(--soft);color:var(--ink);border-radius:999px;padding:2px 14px;min-height:40px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+#adm .tb[aria-current=true]{background:var(--acc);color:var(--on);border-color:var(--acc)}
+#adm .ab{flex:1;overflow-y:auto;padding:12px;-webkit-overflow-scrolling:touch}
+#adm .c{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px;margin-bottom:10px}
+#adm .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:10px}
+@media(min-width:700px){#adm .grid{grid-template-columns:repeat(3,1fr)}#adm .ab{max-width:900px;width:100%;margin:0 auto}}
+#adm .sc{border-radius:14px;padding:10px 12px;color:#fff;position:relative;overflow:hidden;min-height:96px}
+#adm .sc .i{position:absolute;inset-inline-end:8px;top:4px;font-size:26px;opacity:.35}
+#adm .sc .l{font-size:13px;line-height:1.5;opacity:.95;padding-inline-end:28px}
+#adm .sc .v{font-size:24px;font-weight:800;line-height:1.4;margin-top:2px;word-break:break-all}
+#adm .sc .s{font-size:12px;opacity:.9;line-height:1.4}
+#adm .g1{background:linear-gradient(135deg,#0ea5e9,#2563eb)}#adm .g2{background:linear-gradient(135deg,#f59e0b,#ef4444)}#adm .g3{background:linear-gradient(135deg,#8b5cf6,#d946ef)}
+#adm .g4{background:linear-gradient(135deg,#10b981,#0d9488)}#adm .g5{background:linear-gradient(135deg,#6366f1,#3b82f6)}#adm .g6{background:linear-gradient(135deg,#f97316,#eab308)}
+#adm .g7{background:linear-gradient(135deg,#16a34a,#65a30d)}#adm .g8{background:linear-gradient(135deg,#e11d48,#be123c)}#adm .g9{background:linear-gradient(135deg,#0891b2,#0e7490)}
+#adm input,#adm select,#adm textarea{width:100%;font:inherit;font-size:16px;line-height:1.6;padding:8px 12px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);min-height:44px}
+#adm textarea{min-height:80px;resize:vertical}
+#adm label{display:block;font-size:14px;color:var(--mut);margin:8px 0 2px;line-height:1.6}
+#adm .bt{border:0;border-radius:10px;padding:6px 16px;min-height:44px;font:inherit;font-weight:700;cursor:pointer;background:var(--acc);color:var(--on)}
+#adm .bt.ok{background:#16a34a;color:#fff}#adm .bt.no{background:#dc2626;color:#fff}#adm .bt.ol{background:transparent;color:var(--acc);border:2px solid var(--acc)}
+#adm .bt:disabled{opacity:.5;cursor:not-allowed}
+#adm .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#adm .row>*{flex:1 1 auto}
+#adm .li{display:flex;gap:10px;align-items:center;cursor:pointer;width:100%;text-align:start;font:inherit;color:inherit;background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+#adm .av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(135deg,#7c3aed,#2563eb);line-height:1}
+#adm .li .m{flex:1;min-width:0;line-height:1.6}
+#adm .li .m b,#adm .li .m span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#adm .li .m span{font-size:13px;color:var(--mut)}
+#adm .pt{text-align:end;font-weight:800;line-height:1.5;white-space:nowrap}#adm .pt small{display:block;font-weight:500;color:var(--mut);font-size:12px}
+#adm .bd{display:inline-block;padding:0 10px;border-radius:999px;font-size:12px;font-weight:700;line-height:1.8;background:var(--soft);color:var(--ink)}
+#adm .bd.active,#adm .bd.approved{background:#dcfce7;color:#166534}#adm .bd.suspended,#adm .bd.rejected{background:#fee2e2;color:#991b1b}#adm .bd.pending,#adm .bd.converted{background:#fef3c7;color:#92400e}#adm .bd.demo{background:#ede9fe;color:#5b21b6}
+#adm .kv{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--ln);padding:3px 0;font-size:15px;line-height:1.7}
+#adm .kv:last-child{border:0}#adm .kv span:first-child{color:var(--mut);flex:none}#adm .kv span:last-child{text-align:end;word-break:break-all;min-width:0}
+#adm .h{font-weight:800;font-size:17px;margin:4px 0 8px;line-height:1.6}
+#adm .mut{color:var(--mut);font-size:14px;line-height:1.7}
+#adm .pos{color:#16a34a;font-weight:800}#adm .neg{color:#dc2626;font-weight:800}
+#adm .err{background:#fee2e2;color:#7f1d1d;border:1px solid #fca5a5;border-radius:12px;padding:10px 12px;margin-bottom:10px}
+#adm .okb{background:#dcfce7;color:#14532d;border:1px solid #86efac;border-radius:12px;padding:10px 12px;margin-bottom:10px}
+#adm .ld{text-align:center;padding:30px 0;color:var(--mut)}
+#adm .sw{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--ln)}
+#adm .sw input{width:26px;height:26px;min-height:0;flex:none}
+#adm .md{position:fixed;inset:0;z-index:5100;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
+@media(min-width:700px){#adm .md{align-items:center}}
+#adm .md>div{background:var(--card);color:var(--ink);width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:16px;max-height:90vh;overflow-y:auto}
+@media(min-width:700px){#adm .md>div{border-radius:18px}}
+#adm .tt{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:5px 0;border-bottom:1px dashed var(--ln);line-height:1.6}
+#adm .tt:last-child{border:0}
+#toast{z-index:6000!important}
+#adm-block{position:fixed;inset:0;z-index:99990;background:rgba(0,0,0,.92);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;line-height:2}
+#adm-block[hidden]{display:none}
+#adm-block button{border:0;border-radius:12px;padding:10px 24px;font:inherit;font-weight:700;background:#ef4444;color:#fff;min-height:46px}
+</style>
+
+<div id="adm" hidden role="dialog" aria-modal="true"></div>
+<div id="adm-block" hidden></div>
+
+<script id="adm-js">
+/* ------------------------------------------------------------------
+   >>> SET THIS to your Cloudflare Worker URL (no trailing slash), e.g.
+   >>> const DUA_API_BASE='https://dua-earning-api.YOUR-NAME.workers.dev';
+   ------------------------------------------------------------------ */
+const DUA_API_BASE='https://dua-earning-api.umaidgulzar.workers.dev';
+const DUA_ADMIN_EMAIL='umaidgulzar@gmail.com';
+const DUA_ADMIN_MOBILE='03317792366';   // cosmetic only: the SERVER checks this number AND the admin password on every request
+
+window.ADM=(function(){
+'use strict';
+const API=String(DUA_API_BASE||'').replace(/\/+$/,'');
+const $a=s=>document.querySelector(s);
+const H=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const N=n=>Number(n||0).toLocaleString('en-US');
+const R=n=>'Rs '+Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2});
+const D=ms=>{if(!ms)return '-';try{return new Date(ms).toLocaleString(lang==='ur'?'ur-PK':'en-GB',{dateStyle:'medium',timeStyle:'short'})}catch(e){return String(ms)}};
+const MOB=DUA_ADMIN_MOBILE;
+const isAdminAcct=()=>mob===MOB||(/^[eg]:/.test(mob||'')&&String(mob).slice(2).toLowerCase()===DUA_ADMIN_EMAIL);
+const ERR={
+ forbidden:['آپ کو ایڈمن رسائی حاصل نہیں۔','Admin access denied.'],wrong_password:['نمبر یا پاس ورڈ غلط ہے۔','Wrong number or password.'],password_required:['ایڈمن پاس ورڈ ضروری ہے۔','Admin password required.'],locked:['بہت زیادہ غلط کوششیں۔ 15 منٹ بعد دوبارہ کریں۔','Too many wrong tries. Try again in 15 minutes.'],admin_number:['یہ ایڈمن نمبر ہے۔ ایڈمن پاس ورڈ سے سائن ان کریں۔','This is the admin number. Sign in with the admin password.'],login_required:['پہلے اپنی جی میل سے لاگ ان کریں۔','Please log in with your Gmail first.'],
+ bad_token:['لاگ ان کی میعاد ختم۔ دوبارہ لاگ ان کریں۔','Login expired. Please sign in again.'],
+ below_min:['رقم کم از کم حد سے کم ہے۔','Amount is below the minimum.'],above_max:['رقم زیادہ سے زیادہ حد سے زیادہ ہے۔','Amount is above the maximum.'],
+ insufficient:['آپ کے پوائنٹ کافی نہیں۔','Not enough points.'],pending_exists:['آپ کی ایک درخواست پہلے سے زیر غور ہے۔','You already have a pending request.'],
+ suspended:['آپ کا اکاؤنٹ معطل ہے۔','Your account is suspended.'],withdraw_closed:['ابھی ودڈرا بند ہے۔','Withdrawals are closed right now.'],
+ invalid_method:['یہ طریقہ دستیاب نہیں۔','This payment method is not available.'],invalid_account:['درست نمبر لکھیں (03XXXXXXXXX)۔','Enter a valid number (03XXXXXXXXX).'],
+ invalid_iban:['درست IBAN / اکاؤنٹ نمبر لکھیں۔','Enter a valid IBAN / account number.'],no_account:['اکاؤنٹ ابھی سنک نہیں ہوا، ایپ دوبارہ کھولیں۔','Account not synced yet, reopen the app.'],
+ maintenance:['ایپ کی دیکھ بھال جاری ہے۔','App is under maintenance.'],conflict:['بیلنس بدل گیا، دوبارہ کوشش کریں۔','Balance changed, try again.']
+};
+const eMsg=e=>{const m=ERR[e&&e.code];return m?u(m[0],m[1]):(e&&e.message)||u('خرابی','Error')};
+
+/* ---------------- API ---------------- */
+async function idToken(){
+ const fb=window.duaFirebase;if(!fb||!fb.auth)throw Object.assign(new Error('Firebase not ready'),{code:'login_required'});
+ const a=fb.auth;if(a.authStateReady){try{await a.authStateReady()}catch(e){}}
+ const cu=a.currentUser;if(!cu)throw Object.assign(new Error('Not signed in'),{code:'login_required'});
+ return cu.getIdToken();
+}
+async function call(path,method,body,tok,akey,amob){
+ if(!API)throw Object.assign(new Error('DUA_API_BASE is empty'),{code:'no_api'});
+ const h={'Content-Type':'application/json'};if(tok)h.Authorization='Bearer '+tok;if(akey)h['X-Admin-Key']=akey;if(amob)h['X-Admin-Mobile']=amob;
+ let r;try{r=await fetch(API+path,{method:method||'GET',headers:h,body:body?JSON.stringify(body):undefined})}catch(e){throw Object.assign(new Error(u('انٹرنیٹ یا سرور نہیں مل رہا۔','Cannot reach the server.')),{code:'network'})}
+ const j=await r.json().catch(()=>({}));
+ if(!r.ok||j.ok===false)throw Object.assign(new Error(j.message||('HTTP '+r.status)),{code:j.error,status:r.status});
+ return j;
+}
+const KEY='adm-key';
+const gk=()=>{try{return sessionStorage.getItem(KEY)||''}catch(e){return ''}};
+const NEEDPW=e=>e&&(e.code==='password_required'||e.code==='wrong_password');
+async function api(p,m,b){
+ const viaMob=mob===MOB,tok=viaMob?gk():await idToken();
+ try{return await call(p,m,b,tok)}
+ catch(e){if(NEEDPW(e)){try{sessionStorage.removeItem(KEY)}catch(x){}}throw e}
+}
+/* The panel stays CLOSED until the server accepts the admin (Gmail login + admin password, if one is set). */
+async function gate(){
+ for(let n=0;n<6;n++){
+  try{await api('/admin/users');return true}
+  catch(e){
+   if(!NEEDPW(e)){toast(e&&e.code==='no_api'?u('پہلے فائل میں DUA_API_BASE لگائیں۔','Set DUA_API_BASE in the file first.'):eMsg(e));return false}
+   if(e.code==='wrong_password')toast(u('پاس ورڈ غلط ہے۔','Wrong password.'));
+   const v=await ask('🔐 '+u('ایڈمن پاس ورڈ','Admin password'),[{id:'k',label:u('پینل کھولنے کے لیے ایڈمن پاس ورڈ لکھیں','Enter the admin password to open the panel'),type:'password',req:true}],u('کھولیں','Open'));
+   if(!v)return false;
+   try{sessionStorage.setItem(KEY,v.k)}catch(x){}
+  }
+ }
+ return false;
+}
+/* ---------------- panel state ---------------- */
+const TABS=[['dash','📊',['ڈیش بورڈ','Dashboard']],['users','👥',['صارفین','Users']],['demo','🎭',['ڈیمو','Demo']],['wd','💸',['ودڈرا','Withdrawals']],['dep','📥',['ڈپازٹ','Deposits']],['fin','💰',['فنانس','Finance']],['logs','📜',['لاگز','Logs']],['set','⚙️',['سیٹنگ','Settings']]];
+let S={tab:'dash',uid:null,dpf:'pending',wdf:'pending',q:'',kind:'',status:'',page:0,msg:null};
+let origTheme=null,cache={};
+const root=()=>$a('#adm');
+
+function shell(){
+ root().innerHTML=`<div class="ah"><b>🛡️ ${u('ایڈمن پینل','Admin Panel')}<small dir="ltr">${H(DUA_ADMIN_EMAIL)}</small></b><button class="ib" id="adm-th" aria-label="theme">🌓</button><button class="ib" id="adm-lg">${lang==='ur'?'English':'اردو'}</button><button class="ib" id="adm-x" aria-label="close">✕</button></div>
+ <div class="tabs" role="tablist">${TABS.map(t=>`<button class="tb" role="tab" data-t="${t[0]}" aria-current="${S.tab===t[0]&&!S.uid}">${t[1]} ${u(t[2][0],t[2][1])}</button>`).join('')}</div><div class="ab" id="adm-b"></div>`;
+}
+function body(h){const b=$a('#adm-b');if(b)b.innerHTML=h}
+const loading=()=>body(`<div class="ld">⏳ ${u('لوڈ ہو رہا ہے…','Loading…')}</div>`);
+function errBox(e){
+ if(e&&e.code==='no_api')return body(`<div class="c"><div class="h">⚙️ ${u('سرور کا ایڈریس نہیں لگا','Server address not set')}</div><p class="mut">${u('فائل میں سب سے اوپر ایڈمن اسکرپٹ میں DUA_API_BASE کے آگے اپنے Cloudflare Worker کا ایڈریس لکھیں۔','Set DUA_API_BASE (in the admin script of this file) to your Cloudflare Worker URL.')}</p></div>`);
+ if(e&&(e.status===401||e.status===403||e.code==='login_required'||e.code==='forbidden'))return body(`<div class="c" style="text-align:center"><div style="font-size:46px">🔒</div><div class="h">${u('رسائی بند','Access denied')}</div><p class="mut">${H(eMsg(e))}</p><p class="mut">${u('پینل دوبارہ کھولیں اور ایڈمن کی جی میل / پاس ورڈ سے تصدیق کریں۔','Close and reopen the panel and verify with the admin Gmail / password.')}</p><button class="bt ol" data-a="reload">🔄 ${u('دوبارہ کوشش','Try again')}</button></div>`);
+ body(`<div class="err">⚠️ ${H(eMsg(e))}</div><button class="bt ol" data-a="reload">🔄 ${u('دوبارہ کوشش','Retry')}</button>`);
+}
+const banner=()=>{const m=S.msg;S.msg=null;return m?`<div class="${m.ok?'okb':'err'}">${m.ok?'✅':'⚠️'} ${m.html||H(m.text)}</div>`:''};
+
+/* ---------------- modal ---------------- */
+function ask(title,fields,okText,info,danger){
+ return new Promise(res=>{
+  const m=document.createElement('div');m.className='md';
+  m.innerHTML=`<div><div class="h">${title}</div>${info||''}${(fields||[]).map(f=>`<label for="mf-${f.id}">${f.label}</label>${f.type==='textarea'?`<textarea id="mf-${f.id}" placeholder="${H(f.ph||'')}">${H(f.value||'')}</textarea>`:`<input id="mf-${f.id}" type="${f.type||'text'}" ${f.dir?`dir="${f.dir}"`:''} inputmode="${f.im||''}" placeholder="${H(f.ph||'')}" value="${H(f.value||'')}">`}`).join('')}
+  <div id="mf-err" class="err" hidden style="margin-top:10px"></div><div class="row" style="margin-top:14px"><button class="bt ol" data-mx="no">${u('منسوخ','Cancel')}</button><button class="bt ${danger?'no':'ok'}" data-mx="ok">${okText||u('ٹھیک ہے','OK')}</button></div></div>`;
+  root().appendChild(m);
+  const f0=m.querySelector('input,textarea');if(f0&&!f0.value)setTimeout(()=>f0.focus(),50);
+  m.addEventListener('click',ev=>{
+   const b=ev.target.closest('[data-mx]');if(ev.target===m||(b&&b.dataset.mx==='no')){m.remove();return res(null)}
+   if(b&&b.dataset.mx==='ok'){const v={};(fields||[]).forEach(f=>v[f.id]=m.querySelector('#mf-'+f.id).value.trim());
+    const bad=(fields||[]).find(f=>f.req&&!v[f.id]);if(bad){const e=m.querySelector('#mf-err');e.hidden=false;e.textContent=u('یہ خانہ ضروری ہے: ','Required: ')+bad.label.replace(/<[^>]+>/g,'');return}
+    m.remove();res(v)}
+  });
+ });
+}
+
+/* ---------------- views ---------------- */
+async function vDash(){
+ loading();const d=await api('/api/admin/dashboard');cache.rate=d.points_per_pkr;
+ const c=(cl,ic,l,v,s)=>`<div class="sc ${cl}"><span class="i">${ic}</span><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s||'&nbsp;'}</div></div>`;
+ body(banner()+`<button class="bt" style="width:100%;margin-bottom:10px;background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff" data-t="dep">📥 ${u('ڈپازٹ درخواستیں','Deposit requests')} (${N(d.dep_pending.c)} ${u('زیر غور','pending')})</button><div class="grid">
+ ${c('g1','📧',u('جی میل صارفین','Gmail users'),N(d.gmail_users))}
+ ${c('g3','🎭',u('ڈیمو صارفین','Demo users'),N(d.demo_users))}
+ ${c('g5','👥',u('کل صارفین','Total users'),N(d.total_users))}
+ ${c('g4','⭐',u('تقسیم شدہ پوائنٹس','Points distributed'),N(d.points_distributed),R(d.points_distributed/d.points_per_pkr))}
+ ${c('g9','👛',u('کل دستیاب بیلنس','Available balances'),N(d.balances_points),R(d.balances_pkr))}
+ ${c('g6','⏳',u('زیر غور ودڈرا','Pending withdrawals'),N(d.pending.c),R(d.pending.a))}
+ ${c('g7','✅',u('منظور شدہ','Approved'),N(d.approved.c),R(d.approved.a))}
+ ${c('g8','❌',u('مسترد','Rejected'),N(d.rejected.c),R(d.rejected.a))}
+ ${c('g2','💵',u('کل ادا شدہ رقم','Total paid (PKR)'),R(d.total_paid_pkr))}
+ ${c('g6','📥',u('زیر غور ڈپازٹ','Pending deposits'),N(d.dep_pending.c),R(d.dep_pending.a))}
+ ${c('g4','✅',u('منظور ڈپازٹ','Approved deposits'),N(d.dep_approved.c),R(d.dep_approved.a))}
+ ${c('g8','❌',u('مسترد ڈپازٹ','Rejected deposits'),N(d.dep_rejected.c),R(d.dep_rejected.a))}</div>
+ <div class="c"><div class="h">🔁 ${u('پوائنٹس کنورژن','Points conversion')}</div>${[50,100,500,1000].map(p=>`<div class="kv"><span>${N(p)} ${u('پوائنٹ','points')}</span><span>${R(p/d.points_per_pkr)}</span></div>`).join('')}</div>
+ <button class="bt ol" style="width:100%" data-a="reload">🔄 ${u('تازہ کریں','Refresh')}</button>`);
+}
+const userRow=x=>`<button class="li" data-uid="${H(x.uid)}"><span class="av">${H((x.name||x.email||x.mobile||'?').trim().charAt(0).toUpperCase())}</span><span class="m"><b>${H(x.name||u('بے نام','No name'))}</b><span dir="ltr" style="text-align:start">${H(x.email||x.mobile||'')}</span><span>ID ${H(x.app_id||'-')} · <i class="bd ${x.status}">${stLbl(x.status)}</i> ${x.kind==='demo'?`<i class="bd demo">DEMO</i>`:''}</span></span><span class="pt">⭐ ${N(x.points)}<small>${R(x.pkr)}</small></span></button>`;
+const stLbl=s=>({active:u('فعال','Active'),suspended:u('معطل','Suspended'),converted:u('تبدیل شدہ','Converted'),pending:u('زیر غور','Pending'),approved:u('منظور','Approved'),rejected:u('مسترد','Rejected')}[s]||s);
+async function vUsers(demo){
+ if(demo)S.kind='demo';else if(S.kind==='demo')S.kind='';
+ loading();
+ const p=new URLSearchParams({q:S.q,kind:S.kind,status:S.status,page:S.page});const d=await api('/api/admin/users?'+p);
+ body(banner()+`<div class="c"><label for="uq" style="margin-top:0">🔎 ${u('نام، ای میل، موبائل یا UID سے تلاش','Search name, email, mobile or UID')}</label><div class="row"><input id="uq" value="${H(S.q)}" dir="auto" style="flex:3"><button class="bt" data-a="usearch">${u('تلاش','Search')}</button></div>
+ <div class="row" style="margin-top:8px">${demo?'':`<select id="uk"><option value="">${u('سب','All types')}</option><option value="gmail" ${S.kind==='gmail'?'selected':''}>Gmail</option><option value="demo" ${S.kind==='demo'?'selected':''}>Demo</option></select>`}
+ <select id="us"><option value="">${u('ہر حالت','Any status')}</option><option value="active" ${S.status==='active'?'selected':''}>${stLbl('active')}</option><option value="suspended" ${S.status==='suspended'?'selected':''}>${stLbl('suspended')}</option>${demo?`<option value="converted" ${S.status==='converted'?'selected':''}>${stLbl('converted')}</option>`:''}</select></div></div>
+ ${d.users.length?d.users.map(userRow).join(''):`<div class="c mut" style="text-align:center">${u('کوئی صارف نہیں ملا۔','No users found.')}</div>`}
+ <div class="row"><button class="bt ol" data-a="prev" ${S.page?'':'disabled'}>${u('پچھلا','Prev')}</button><button class="bt ol" data-a="next" ${d.has_more?'':'disabled'}>${u('اگلا','Next')}</button></div>`);
+}
+const TX={signup_commission:['سائن اپ کمیشن','Signup commission'],deposit:['ڈپازٹ منظور','Deposit approved'],import:['ابتدائی بیلنس','Initial balance'],earn:['ایپ کمائی','App earnings'],admin_add:['ایڈمن نے شامل کیے','Admin added'],admin_deduct:['ایڈمن نے کاٹے','Admin deducted'],withdraw_hold:['ودڈرا درخواست','Withdrawal request'],withdraw_paid:['ادائیگی ہو گئی','Withdrawal paid'],withdraw_refund:['ودڈرا واپس','Withdrawal refund'],convert_out:['ڈیمو سے منتقل','Moved out (demo)'],convert_in:['ڈیمو سے موصول','Received (from demo)'],flagged:['مشکوک / حد','Flagged / capped']};
+const txRow=t=>`<div class="tt"><span>${u(...(TX[t.type]||[t.type,t.type]))}<br><small class="mut">${D(t.created_at)}${t.reason?' · '+H(t.reason):''}${t.admin_email?' · '+H(t.admin_email):''}</small></span><span style="text-align:end;white-space:nowrap" dir="ltr"><b class="${t.points_delta>0?'pos':t.points_delta<0?'neg':''}">${t.points_delta>0?'+':''}${N(t.points_delta)}</b><br><small class="mut">${N(t.prev_points)} → ${N(t.new_points)}</small></span></div>`;
+const MLBL={jazzcash:'JazzCash',easypaisa:'Easypaisa',bank:u('بینک','Bank'),nayapay:'NayaPay',sadapay:'SadaPay',omni:'Omni',upaisa:'UPaisa',zindigi:'Zindigi',simsim:'SimSim',konnect:'Konnect'};
+const wdRow=(w,adm)=>`<div class="c"><div class="row"><b style="flex:2">${H(w.name||'')} <i class="bd ${w.status}">${stLbl(w.status)}</i></b><b style="flex:1;text-align:end">${R(w.amount_pkr)}</b></div>
+ ${adm?`<div class="kv"><span>${u('صارف','User')}</span><span dir="ltr">${H(w.email||w.mobile||'')} · ID ${H(w.app_id||'-')}</span></div><div class="kv"><span>UID</span><span dir="ltr">${H(w.uid)}</span></div><div class="kv"><span>${u('موجودہ پوائنٹ','Balance now')}</span><span>⭐ ${N(w.user_points)}</span></div>`:''}
+ <div class="kv"><span>${u('پوائنٹ','Points')}</span><span>⭐ ${N(w.points)}</span></div>
+ <div class="kv"><span>${u('طریقہ','Method')}</span><span>${H(MLBL[w.method]||w.method)}</span></div>
+ <div class="kv"><span>${u('اکاؤنٹ ٹائٹل','Account title')}</span><span>${H(w.account_title)}</span></div>
+ ${w.bank_name?`<div class="kv"><span>${u('بینک','Bank')}</span><span>${H(w.bank_name)}</span></div>`:''}
+ ${w.account_no?`<div class="kv"><span>${u('اکاؤنٹ / نمبر','Account / number')}</span><span dir="ltr">${H(w.account_no)}</span></div>`:''}
+ ${w.iban?`<div class="kv"><span>IBAN</span><span dir="ltr">${H(w.iban)}</span></div>`:''}
+ <div class="kv"><span>${u('تاریخ','Requested')}</span><span>${D(w.created_at)}</span></div>
+ ${w.processed_at?`<div class="kv"><span>${u('کارروائی','Processed')}</span><span>${D(w.processed_at)} · ${H(w.processed_by||'')}</span></div>`:''}
+ ${w.admin_note?`<div class="kv"><span>${u('نوٹ','Note')}</span><span>${H(w.admin_note)}</span></div>`:''}
+ ${adm&&w.status==='pending'?`<div class="row" style="margin-top:8px"><button class="bt ok" data-wd="${w.id}" data-act="approve">✅ ${u('منظور کریں','Approve')}</button><button class="bt no" data-wd="${w.id}" data-act="reject">❌ ${u('مسترد کریں','Reject')}</button></div>`:''}</div>`;
+async function vUser(uid){
+ loading();const d=await api('/api/admin/user?uid='+encodeURIComponent(uid)),x=d.user;cache.user=x;
+ const demo=x.kind==='demo';
+ body(banner()+`<button class="bt ol" data-a="back">← ${u('واپس','Back')}</button><div class="c" style="margin-top:10px"><div class="row"><span class="av" style="flex:none;width:52px;height:52px;font-size:22px">${H((x.name||x.email||x.mobile||'?').trim().charAt(0).toUpperCase())}</span><b style="flex:1;min-width:0;line-height:1.6">${H(x.name||u('بے نام','No name'))}<br><i class="bd ${x.status}">${stLbl(x.status)}</i> ${demo?'<i class="bd demo">DEMO</i>':''}</b></div>
+ <div class="kv" style="margin-top:6px"><span>UID</span><span dir="ltr">${H(x.uid)}</span></div><div class="kv"><span>${u('ایپ آئی ڈی','App ID')}</span><span dir="ltr">${H(x.app_id||'-')}</span></div>
+ ${x.email?`<div class="kv"><span>${u('ای میل','Email')}</span><span dir="ltr">${H(x.email)}</span></div>`:''}${x.mobile?`<div class="kv"><span>${u('موبائل','Mobile')}</span><span dir="ltr">${H(x.mobile)}</span></div>`:''}
+ <div class="kv"><span>${u('ریفرل کوڈ','Referral code')}</span><span dir="ltr">${H(x.ref_code||'-')}</span></div>
+ <div class="kv"><span>${u('رجسٹریشن','Registered')}</span><span>${D(x.created_at)}</span></div><div class="kv"><span>${u('آخری بار','Last seen')}</span><span>${D(x.last_seen)}</span></div>
+ <div class="kv"><span>${u('پوائنٹس','Points')}</span><span><b>⭐ ${N(x.points)}</b></span></div><div class="kv"><span>${u('رقم (PKR)','Balance (PKR)')}</span><span><b>${R(x.pkr)}</b></span></div>
+ ${x.converted_to?`<div class="kv"><span>${u('منتقل بنام','Converted to')}</span><span dir="ltr">${H(x.converted_to)}</span></div>`:''}
+ ${x.status!=='converted'?`<div class="row" style="margin-top:8px"><button class="bt ${x.status==='active'?'no':'ok'}" data-a="${x.status==='active'?'suspend':'activate'}">${x.status==='active'?'⛔ '+u('اکاؤنٹ معطل کریں','Suspend account'):'✅ '+u('اکاؤنٹ فعال کریں','Activate account')}</button>${demo?`<button class="bt ol" data-a="convert">🔁 ${u('اصل اکاؤنٹ میں تبدیل','Convert to real')}</button>`:''}</div>`:''}</div>
+ ${x.status!=='converted'?`<div class="c"><div class="h">⭐ ${u('پوائنٹس مینجمنٹ','Points management')}</div><label for="pa">${u('پوائنٹس کی تعداد','Points amount')}</label><input id="pa" type="number" inputmode="numeric" min="1" step="1" dir="ltr"><label for="pr">${u('وجہ (ضروری)','Reason (required)')}</label><input id="pr" maxlength="200" dir="auto"><div class="row" style="margin-top:10px"><button class="bt ok" data-a="padd">➕ ${u('شامل کریں','Add')}</button><button class="bt no" data-a="psub">➖ ${u('کاٹیں','Deduct')}</button></div></div>`:''}
+ <div class="c"><div class="h">🧾 ${u('ٹرانزیکشن ہسٹری','Transaction history')}</div>${d.transactions.length?d.transactions.map(txRow).join(''):`<div class="mut">${u('کوئی ریکارڈ نہیں۔','No records.')}</div>`}</div>
+ <div class="c"><div class="h">💸 ${u('ودڈرا ہسٹری','Withdrawal history')}</div>${d.withdrawals.length?d.withdrawals.map(w=>wdRow({...w,name:x.name},false)).join(''):`<div class="mut">${u('کوئی ریکارڈ نہیں۔','No records.')}</div>`}</div>`);
+}
+async function vWd(){
+ loading();const d=await api('/api/admin/withdrawals?status='+S.wdf);
+ const F=[['pending',u('زیر غور','Pending')],['approved',u('منظور','Approved')],['rejected',u('مسترد','Rejected')],['',u('سب','All')]];
+ body(banner()+`<div class="row" style="margin-bottom:10px">${F.map(f=>`<button class="bt ${S.wdf===f[0]?'':'ol'}" data-wf="${f[0]}">${f[1]}</button>`).join('')}</div>${d.withdrawals.length?d.withdrawals.map(w=>wdRow(w,true)).join(''):`<div class="c mut" style="text-align:center">${u('کوئی درخواست نہیں۔','No requests.')}</div>`}`);
+}
+const depRow=(x,rate)=>`<div class="c"><div class="row"><b style="flex:2">${H(x.name||'')} <i class="bd ${x.status}">${stLbl(x.status)}</i></b><b style="flex:1;text-align:end">${R(x.amount_pkr)}</b></div>
+ <div class="kv"><span>${u('صارف','User')}</span><span dir="ltr">${H(x.email||x.mobile||'')} · ID ${H(x.app_id||'-')}</span></div><div class="kv"><span>UID</span><span dir="ltr">${H(x.uid)}</span></div>
+ <div class="kv"><span>${u('طریقہ','Method')}</span><span>${H(MLBL[String(x.method).toLowerCase()]||x.method)}</span></div>
+ <div class="kv"><span>${u('ٹرانزیکشن آئی ڈی','Transaction ID')}</span><span dir="ltr"><b>${H(x.tid)}</b></span></div>
+ <div class="kv"><span>${u('تاریخ','Requested')}</span><span>${D(x.created_at)}</span></div>
+ <div class="kv"><span>${u('ملنے والے پوائنٹس','Points to credit')}</span><span>⭐ ${N(x.status==='approved'?x.credited_points:x.amount_pkr*rate)}</span></div>
+ ${x.processed_at?`<div class="kv"><span>${u('کارروائی','Processed')}</span><span>${D(x.processed_at)} · ${H(x.processed_by||'')}</span></div>`:''}${x.admin_note?`<div class="kv"><span>${u('نوٹ','Note')}</span><span>${H(x.admin_note)}</span></div>`:''}
+ ${x.status==='pending'?`<div class="row" style="margin-top:8px"><button class="bt ok" data-dp="${x.id}" data-act="approve" data-pts="${x.amount_pkr*rate}">✅ ${u('منظور کریں','Approve')}</button><button class="bt no" data-dp="${x.id}" data-act="reject">❌ ${u('مسترد کریں','Reject')}</button></div>`:''}</div>`;
+async function vDep(){
+ loading();const d=await api('/api/admin/deposits?status='+S.dpf);
+ const F=[['pending',u('زیر غور','Pending')],['approved',u('منظور','Approved')],['rejected',u('مسترد','Rejected')],['',u('سب','All')]];
+ body(banner()+`<div class="row" style="margin-bottom:10px">${F.map(f=>`<button class="bt ${S.dpf===f[0]?'':'ol'}" data-df="${f[0]}">${f[1]}</button>`).join('')}</div>${d.deposits.length?d.deposits.map(x=>depRow(x,d.points_per_pkr)).join(''):`<div class="c mut" style="text-align:center">${u('کوئی ڈپازٹ درخواست نہیں۔','No deposit requests.')}</div>`}`);
+}
+async function vFin(){
+ loading();const d=await api('/api/admin/finance'),t=d.totals;
+ const c=(cl,ic,l,v,s)=>`<div class="sc ${cl}"><span class="i">${ic}</span><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s||'&nbsp;'}</div></div>`;
+ body(banner()+`<div class="grid">${c('g4','👛',u('صارفین کا کل بیلنس (جی میل)','User balances (Gmail)'),R(t.balances_pkr_gmail),N(t.balances_points_gmail)+' '+u('پوائنٹ','pts'))}
+ ${c('g3','🎭',u('ڈیمو بیلنس','Demo balances'),R(t.balances_points_demo/t.points_per_pkr),N(t.balances_points_demo)+' '+u('پوائنٹ','pts'))}
+ ${c('g6','⏳',u('زیر غور ودڈرا','Pending withdrawals'),R(t.pending.a),N(t.pending.c)+' '+u('درخواستیں','requests'))}
+ ${c('g7','✅',u('منظور ادائیگیاں','Approved payments'),R(t.approved.a),N(t.approved.c))}
+ ${c('g8','❌',u('مسترد','Rejected'),R(t.rejected.a),N(t.rejected.c))}${c('g2','💵',u('کل ادا شدہ','Total paid'),R(t.total_paid_pkr))}</div>
+ <div class="c"><div class="h">✅ ${u('حالیہ ادائیگیاں','Recent payments')}</div>${d.recent_paid.length?d.recent_paid.map(p=>`<div class="tt"><span>${H(p.name||p.email||'')}<br><small class="mut">${H(MLBL[p.method]||p.method)} · ${D(p.processed_at)}</small></span><b>${R(p.amount_pkr)}</b></div>`).join(''):`<div class="mut">${u('ابھی کوئی ادائیگی نہیں۔','No payments yet.')}</div>`}</div>
+ <div class="c"><div class="h">🧾 ${u('مالیاتی ٹرانزیکشنز','Financial transactions')}</div>${d.transactions.length?d.transactions.map(x=>`<div class="mut" style="line-height:1.4;margin-top:6px">${H(x.name||x.email||x.uid)}</div>`+txRow(x)).join(''):`<div class="mut">${u('کوئی ریکارڈ نہیں۔','No records.')}</div>`}</div>`);
+}
+const ACT={approve_deposit:['ڈپازٹ منظور','Deposit approved'],reject_deposit:['ڈپازٹ مسترد','Deposit rejected'],adjust:0,admin_add:['پوائنٹس شامل','Points added'],admin_deduct:['پوائنٹس کٹوتی','Points deducted'],approve_withdrawal:['ودڈرا منظور','Withdrawal approved'],reject_withdrawal:['ودڈرا مسترد','Withdrawal rejected'],suspend_user:['اکاؤنٹ معطل','Account suspended'],activate_user:['اکاؤنٹ فعال','Account activated'],update_settings:['سیٹنگ تبدیل','Settings updated'],convert_demo:['ڈیمو تبدیل','Demo converted']};
+async function vLogs(){
+ loading();const d=await api('/api/admin/logs');
+ body(banner()+(d.logs.length?d.logs.map(l=>{let det='';try{det=Object.entries(JSON.parse(l.details||'{}')).map(([k,v])=>k+': '+(typeof v==='object'?JSON.stringify(v):v)).join(' · ')}catch(e){det=l.details||''}
+  return `<div class="c"><div class="row"><b style="flex:2">${u(...(ACT[l.action]||[l.action,l.action]))}</b><span class="mut" style="text-align:end">${D(l.created_at)}</span></div><div class="mut" dir="ltr" style="text-align:start">👤 ${H(l.admin_email)}${l.ip?' · '+H(l.ip):''}</div>${l.target_uid?`<div class="mut" dir="ltr" style="text-align:start">🎯 ${H(l.target_uid)}</div>`:''}<div class="mut" style="word-break:break-word">${H(det)}</div></div>`}).join(''):`<div class="c mut" style="text-align:center">${u('ابھی کوئی لاگ نہیں۔','No logs yet.')}</div>`));
+}
+const MKEYS=['jazzcash','easypaisa','bank','nayapay','sadapay','omni','upaisa','zindigi','simsim','konnect'];
+async function vSet(){
+ loading();const d=await api('/api/admin/settings'),s=d.settings;
+ const sw=(k,l)=>`<label class="sw" style="margin:0;color:var(--ink);font-size:16px"><span>${l}</span><input type="checkbox" data-s="${k}" ${s[k]==='1'?'checked':''}></label>`;
+ const nf=(k,l,hint)=>`<label for="s-${k}">${l}</label><input id="s-${k}" data-s="${k}" type="number" inputmode="numeric" min="0" dir="ltr" value="${H(s[k])}">${hint?`<div class="mut">${hint}</div>`:''}`;
+ body(banner()+`<div class="c"><div class="h">📱 ${u('ایپ سیٹنگ','App settings')}</div><label for="s-app_name">${u('ایپ کا نام','App name')}</label><input id="s-app_name" data-s="app_name" maxlength="60" value="${H(s.app_name)}">${sw('maintenance','🛠️ '+u('مینٹیننس موڈ (نئے صارفین بند)','Maintenance mode (blocks new users)'))}</div>
+ <div class="c"><div class="h">🔁 ${u('پوائنٹس کنورژن','Points conversion')}</div>${nf('points_per_pkr',u('کتنے پوائنٹ = 1 روپیہ','Points per 1 PKR'),`<span id="cv" dir="ltr"></span>`)}</div>
+ <div class="c"><div class="h">💸 ${u('ودڈرا کی حد','Withdrawal limits')}</div>${nf('min_withdraw_pkr',u('کم از کم رقم (PKR)','Minimum (PKR)'))}${nf('max_withdraw_pkr',u('زیادہ سے زیادہ رقم (PKR)','Maximum (PKR)'))}${sw('allow_withdrawals','💸 '+u('ودڈرا کھلا ہے','Withdrawals open'))}${nf('min_deposit_pkr',u('کم از کم ڈپازٹ (PKR)','Minimum deposit (PKR)'))}${sw('allow_deposits','📥 '+u('ڈپازٹ کھلا ہے','Deposits open'))}</div>
+ <div class="c"><div class="h">🏦 ${u('ادائیگی کے طریقے','Payment methods')}</div>${MKEYS.map(k=>sw('method_'+k,H(MLBL[k]))).join('')}</div>
+ <div class="c"><div class="h">👤 ${u('صارف اکاؤنٹ سیٹنگ','User account settings')}</div>${sw('allow_signups','🆕 '+u('نئی رجسٹریشن کھلی ہے','New registrations open'))}${nf('admin_signup_points',u('ہر نئے کسٹمر کے سائن اپ پر ایڈمن کو پوائنٹس (0 = بند)','Points credited to admin per new customer signup (0 = off)'))}${nf('max_earn_per_hour',u('فی گھنٹہ زیادہ سے زیادہ پوائنٹ (اینٹی چیٹ)','Max earned points per hour (anti-cheat)'))}${nf('import_cap',u('پرانے اکاؤنٹ کے ابتدائی پوائنٹس کی حد','Cap for first-time balance import'))}</div>
+ <button class="bt ok" style="width:100%" data-a="saveset">💾 ${u('محفوظ کریں','Save settings')}</button>`);
+ const upd=()=>{const r=+$a('#s-points_per_pkr').value||1,e=$a('#cv');if(e)e.textContent=[50,100,500,1000].map(p=>p+' pts = Rs '+(p/r).toFixed(2).replace(/\.00$/,'')).join('  |  ')};upd();$a('#s-points_per_pkr').addEventListener('input',upd);
+}
+
+/* ---------------- routing ---------------- */
+async function show(){
+ shell();
+ try{
+  if(S.uid)return await vUser(S.uid);
+  const f={dash:vDash,users:()=>vUsers(false),demo:()=>vUsers(true),wd:vWd,dep:vDep,fin:vFin,logs:vLogs,set:vSet}[S.tab];await f();
+ }catch(e){errBox(e)}
+}
+let opening=false;
+async function open(tab){
+ if(opening)return;
+ if(!isAdminAcct())return toast(u('یہ حصہ صرف ایڈمن کے لیے ہے۔','This area is for the admin only.'));
+ opening=true;root().innerHTML='';root().classList.add('gate');root().hidden=false;
+ const ok=await gate();root().classList.remove('gate');opening=false;
+ if(!ok){root().hidden=true;root().innerHTML='';return}
+ origTheme=document.documentElement.getAttribute('data-theme');
+ S={tab:tab||'dash',uid:null,dpf:'pending',wdf:'pending',q:'',kind:'',status:'',page:0,msg:null};
+ document.body.style.overflow='hidden';show();
+}
+function close(){root().hidden=true;document.body.style.overflow='';if(origTheme)document.documentElement.setAttribute('data-theme',origTheme)}
+
+async function act(fn,okMsg){
+ try{const r=await fn();S.msg={ok:true,html:okMsg(r)};}catch(e){S.msg={ok:false,text:eMsg(e)}}
+ show();
+}
+document.addEventListener('click',async ev=>{
+ const el=ev.target.closest('[data-adm],#adm [data-t],#adm [data-uid],#adm [data-a],#adm [data-wd],#adm [data-wf],#adm [data-dp],#adm [data-df],[data-depgo],#adm-x,#adm-lg,#adm-th');if(!el)return;
+ if(el.dataset.adm){ev.preventDefault();return open(el.dataset.adm==='settings'?'set':'dash')}
+ if(el.id==='adm-x')return close();
+ if(el.id==='adm-lg'){lang=lang==='ur'?'en':'ur';save('dua-lang',lang);try{render()}catch(e){}return show()}
+ if(el.id==='adm-th'){const c=document.documentElement.getAttribute('data-theme');document.documentElement.setAttribute('data-theme',c==='light'?'dark':'light');return}
+ if(el.dataset.t){S.tab=el.dataset.t;S.uid=null;S.q='';S.kind='';S.status='';S.page=0;return show()}
+ if(el.dataset.uid){S.uid=el.dataset.uid;return show()}
+ if(el.dataset.depgo){wtab='dep';go('wallet');try{wtabs()}catch(e){}window.scrollTo(0,0);return}
+ if(el.dataset.df!==undefined){S.dpf=el.dataset.df;return show()}
+ if(el.dataset.dp){
+  const id=+el.dataset.dp,approve=el.dataset.act==='approve';
+  const v=await ask(approve?'✅ '+u('ڈپازٹ منظور کریں','Approve deposit'):'❌ '+u('ڈپازٹ مسترد کریں','Reject deposit'),[{id:'note',label:approve?u('ایڈمن نوٹ (اختیاری)','Admin note (optional)'):u('مسترد کرنے کی وجہ (ضروری)','Rejection reason (required)'),type:'textarea',req:!approve}],approve?u('منظور','Approve'):u('مسترد','Reject'),approve?`<p class="mut">${u('پہلے اپنے اکاؤنٹ میں رقم اور TID چیک کریں۔ منظوری پر صارف کو یہ پوائنٹس مل جائیں گے: ','Check the money and TID in your account first. On approval the user receives: ')}<b>⭐ ${N(+el.dataset.pts)}</b></p>`:'',!approve);
+  if(!v)return;
+  return act(()=>api('/api/admin/deposit','POST',{id,action:approve?'approve':'reject',note:v.note}),r=>approve?u('ڈپازٹ منظور، پوائنٹس شامل: ','Deposit approved, points credited: ')+'<b>'+N(r.credited_points)+'</b>':u('ڈپازٹ مسترد ہو گیا۔','Deposit rejected.'));
+ }
+ if(el.dataset.wf!==undefined){S.wdf=el.dataset.wf;return show()}
+ if(el.dataset.wd){
+  const id=+el.dataset.wd,approve=el.dataset.act==='approve';
+  const v=await ask(approve?'✅ '+u('ودڈرا منظور کریں','Approve withdrawal'):'❌ '+u('ودڈرا مسترد کریں','Reject withdrawal'),[{id:'note',label:approve?u('ایڈمن نوٹ (اختیاری، مثلاً ٹرانزیکشن آئی ڈی)','Admin note (optional, e.g. transaction ID)'):u('مسترد کرنے کی وجہ (ضروری)','Rejection reason (required)'),type:'textarea',req:!approve}],approve?u('منظور','Approve'):u('مسترد','Reject'),approve?`<p class="mut">${u('پہلے رقم صارف کے اکاؤنٹ میں بھیجیں، پھر منظور کریں۔','Send the money to the user first, then approve.')}</p>`:`<p class="mut">${u('پوائنٹس صارف کو واپس مل جائیں گے۔','The points will be refunded to the user.')}</p>`,!approve);
+  if(!v)return;
+  return act(()=>api('/api/admin/withdrawal','POST',{id,action:approve?'approve':'reject',note:v.note}),()=>approve?u('ودڈرا منظور ہو گیا۔','Withdrawal approved.'):u('ودڈرا مسترد ہو گیا، پوائنٹس واپس۔','Withdrawal rejected and points refunded.'));
+ }
+ const a=el.dataset.a;if(!a)return;
+ if(a==='reload')return show();
+ if(a==='back'){S.uid=null;return show()}
+ if(a==='usearch'){S.q=$a('#uq').value.trim();const k=$a('#uk');if(k)S.kind=k.value;S.status=$a('#us').value;S.page=0;return show()}
+ if(a==='prev'){S.page=Math.max(0,S.page-1);return show()}
+ if(a==='next'){S.page++;return show()}
+ const x=cache.user;
+ if(a==='suspend'||a==='activate'){
+  const v=await ask(a==='suspend'?'⛔ '+u('اکاؤنٹ معطل کریں','Suspend account'):'✅ '+u('اکاؤنٹ فعال کریں','Activate account'),[{id:'reason',label:u('وجہ (ضروری)','Reason (required)'),type:'text',req:true}],u('تصدیق','Confirm'),'',a==='suspend');
+  if(!v)return;return act(()=>api('/api/admin/status','POST',{uid:x.uid,status:a==='suspend'?'suspended':'active',reason:v.reason}),()=>a==='suspend'?u('اکاؤنٹ معطل ہو گیا۔','Account suspended.'):u('اکاؤنٹ فعال ہو گیا۔','Account activated.'));
+ }
+ if(a==='padd'||a==='psub'){
+  const n=parseInt($a('#pa').value,10),reason=$a('#pr').value.trim(),sign=a==='padd'?1:-1;
+  if(!n||n<1)return toast(u('پوائنٹس کی درست تعداد لکھیں۔','Enter a valid number of points.'));
+  if(reason.length<3)return toast(u('وجہ لکھنا ضروری ہے۔','A reason is required.'));
+  const nw=x.points+sign*n;if(nw<0)return toast(u('اتنے پوائنٹ موجود نہیں۔','User does not have that many points.'));
+  const v=await ask((sign>0?'➕ ':'➖ ')+u('تصدیق کریں','Please confirm'),[],u('تصدیق','Confirm'),`<div class="c"><div class="kv"><span>${u('پچھلے پوائنٹس','Previous')}</span><span>⭐ ${N(x.points)}</span></div><div class="kv"><span>${u('تبدیلی','Change')}</span><span class="${sign>0?'pos':'neg'}" dir="ltr">${sign>0?'+':'-'}${N(n)}</span></div><div class="kv"><span>${u('نئے پوائنٹس','Updated')}</span><span>⭐ ${N(nw)}</span></div><div class="kv"><span>${u('وجہ','Reason')}</span><span>${H(reason)}</span></div></div>`,sign<0);
+  if(!v)return;return act(()=>api('/api/admin/points','POST',{uid:x.uid,delta:sign*n,reason}),r=>`${u('پچھلے','Previous')}: <b>${N(r.previous)}</b> → ${u('نئے','Updated')}: <b>${N(r.updated)}</b>`);
+ }
+ if(a==='convert'){
+  const v=await ask('🔁 '+u('ڈیمو سے اصل اکاؤنٹ','Demo → real account'),[{id:'email',label:u('اصل جی میل صارف کی ای میل','Real Gmail user email'),type:'email',dir:'ltr',req:true}],u('تبدیل کریں','Convert'),`<p class="mut">${u('ڈیمو کے تمام پوائنٹس اس جی میل اکاؤنٹ میں منتقل ہوں گے۔ صارف کا پہلے ایپ میں جی میل سے لاگ ان ہونا ضروری ہے۔','All demo points move to that Gmail account. The user must have logged in with Gmail at least once.')}</p>`);
+  if(!v)return;return act(()=>api('/api/admin/demo/convert','POST',{demo_uid:x.uid,email:v.email}),r=>u('منتقل ہوئے پوائنٹس: ','Points moved: ')+'<b>'+N(r.moved_points)+'</b>');
+ }
+ if(a==='saveset'){
+  const o={};document.querySelectorAll('#adm [data-s]').forEach(i=>o[i.dataset.s]=i.type==='checkbox'?(i.checked?'1':'0'):i.value.trim());
+  return act(()=>api('/api/admin/settings','POST',{settings:o}),r=>r.changed?u('سیٹنگ محفوظ ہو گئی۔','Settings saved.'):u('کوئی تبدیلی نہیں۔','No changes.'));
+ }
+});
+
+/* ---------------- profile buttons (Admin / Settings) ---------------- */
+function tags(){
+ if(!isAdminAcct())return '';
+ const adm=`<button type="button" class="adm-tag adm-${lang==='ur'?'r':'l'}" data-adm="admin">🛡️ ${u('ایڈمن','Admin')}</button>`;
+ const set=`<button type="button" class="adm-tag adm-set adm-${lang==='ur'?'l':'r'}" data-adm="settings">⚙️ ${u('سیٹنگ','Settings')}</button>`;
+ return adm+set;
+}
+
+/* ---------------- user side: sync + withdrawal ---------------- */
+const LIVE={deps:{},busy:false,lastMob:null,lastPts:null,last:0,st:'active'};
+const realUser=()=>/^e:/.test(mob||'');
+const demoUser=()=>/^03\d{9}$/.test(mob||'');
+async function authFor(){
+ if(demoUser())return null;
+ const fb=window.duaFirebase;if(!fb||!fb.auth)throw new Error('fb');
+ const a=fb.auth;if(a.authStateReady){try{await a.authStateReady()}catch(e){}}
+ const cu=a.currentUser;if(!cu||'e:'+String(cu.email||'').toLowerCase()!==mob)throw new Error('nouser');
+ return cu.getIdToken();
+}
+function blocker(st){
+ const b=$a('#adm-block');
+ if(st==='suspended'){b.hidden=false;b.innerHTML=`<div style="font-size:60px">⛔</div><div style="font-size:22px;font-weight:800">${u('آپ کا اکاؤنٹ معطل کر دیا گیا ہے','Your account has been suspended')}</div><div>${u('مزید معلومات کے لیے ایڈمن سے رابطہ کریں۔','Please contact the admin for details.')}</div><button id="adm-lo">${u('لاگ آؤٹ','Log out')}</button>`;const lo=$a('#adm-lo');lo.onclick=()=>{mob='';pts=0;prof={};save('dua-mob','');b.hidden=true;render();go('join')}}
+ else b.hidden=true;
+}
+async function sync(){
+ if(!API||!mob||LIVE.busy||!(realUser()||demoUser()))return;
+ if(mob===MOB&&!gk())return;   // admin wallet syncs only after the admin password was accepted
+ LIVE.busy=true;LIVE.last=Date.now();
+ try{
+  const tok=await authFor(),sent=pts;
+  const fk='dua-fresh-'+mob;let fresh=false;try{fresh=localStorage.getItem(fk)==='1'}catch(e){}
+  const j=await call('/api/sync','POST',{fresh,points:sent,name:(prof&&prof.name)||'',app_id:idOf(mob),ref_code:myCode(),mobile:demoUser()?mob:undefined},tok,mob===MOB?gk():null,mob===MOB?MOB:null);
+  LIVE.lastMob=mob;if(fresh){try{localStorage.removeItem(fk)}catch(e){}}
+  if(Array.isArray(j.deposits)){const nd={};j.deposits.forEach(x=>nd[String(x.tid).toUpperCase()]=x.status);const ch=JSON.stringify(nd)!==JSON.stringify(LIVE.deps);LIVE.deps=nd;if(ch){try{deposit()}catch(e){}}}
+  if(typeof j.points==='number'&&pts===sent&&j.points!==pts){pts=j.points;savePts();try{ptsUI()}catch(e){}try{if(scr==='profile')profile()}catch(e){}}
+  LIVE.lastPts=pts;
+  if(j.status!==LIVE.st){LIVE.st=j.status;blocker(j.status);if(j.status==='converted')toast(u('آپ کا ڈیمو اکاؤنٹ اصل اکاؤنٹ میں منتقل ہو گیا۔ جی میل سے لاگ ان کریں۔','Your demo account was moved to a real account. Log in with Gmail.'))}
+ }catch(e){/* offline or not signed in: try again later */}
+ LIVE.busy=false;
+}
+setInterval(()=>{
+ if(!API)return;
+ if(mob!==LIVE.lastMob){if(Date.now()-LIVE.last>3000)sync();return}
+ if(pts!==LIVE.lastPts&&Date.now()-LIVE.last>8000)return sync();
+ if(Date.now()-LIVE.last>60000)sync();
+},3000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+
+async function withdraw(){
+ const legacy=()=>toast($('#b1').value&&$('#b4').value&&(wm!=='bank'||$('#b2').value)?t('wd_ok'):t('bad'));
+ if(!API)return legacy();
+ if(!($('#b1').value&&$('#b3').value&&$('#b4').value&&(wm!=='bank'||$('#b2').value)))return toast(t('bad'));
+ if(!realUser())return toast(u('ڈیمو اکاؤنٹ سے ودڈرا نہیں ہو سکتا۔ جی میل سے لاگ ان کریں۔','Demo accounts cannot withdraw. Please log in with Gmail.'));
+ const btn=$('#wdb');if(btn)btn.disabled=true;
+ try{
+  await sync();
+  const tok=await authFor(),amt=parseInt(String($('#b4').value).replace(/[^\d]/g,''),10);
+  const bank=wm==='bank';
+  const body=bank?{method:'bank',bank_name:$('#b1').value.trim(),iban:$('#b2').value.trim(),account_title:$('#b3').value.trim(),amount_pkr:amt}
+   :{method:String(wwal||'').toLowerCase(),account_no:$('#b1').value.trim(),account_title:$('#b3').value.trim(),amount_pkr:amt};
+  const j=await call('/api/withdraw','POST',body,tok);
+  if(typeof j.points==='number'){pts=j.points;savePts();LIVE.lastPts=pts;try{ptsUI()}catch(e){}}
+  toast(u('✅ ودڈرا کی درخواست جمع ہو گئی۔ منظوری کا انتظار کریں۔','✅ Withdrawal request submitted. Please wait for approval.'));
+ }catch(e){toast(e&&e.message==='nouser'||e&&e.message==='fb'?u('دوبارہ لاگ ان کریں۔','Please log in again.'):eMsg(e))}
+ if(btn)btn.disabled=false;
+}
+
+/* ---------------- mobile (demo) accounts: sign in again from any phone ---------------- */
+function demoRegister(n,pw,name){if(!API||!n||!pw)return;call('/api/demo/register','POST',{mobile:n,password:pw,name:name||''}).catch(()=>{})}
+async function adminLogin(pwd){
+ if(!API)return toast(u('ایڈمن لاگ ان کے لیے فائل میں DUA_API_BASE لگانا ضروری ہے۔','Admin login needs DUA_API_BASE to be set in the file.'));
+ if(!pwd)return toast(t('bad'));
+ let login;try{login=await call('/admin/mobile-login','POST',{mobile:MOB,password:pwd})}
+ catch(e){return toast(e.code==='wrong_password'||e.code==='forbidden'?u('نمبر یا پاس ورڈ غلط ہے۔','Wrong number or password.'):eMsg(e))}
+ if(!login||!login.token)return toast(u('ایڈمن سیشن نہیں ملا۔','Admin session token missing.'));try{sessionStorage.setItem(KEY,login.token)}catch(x){}
+ if(!users.includes(MOB)){users.push(MOB);save('dua-users',JSON.stringify(users))}
+ mob=MOB;loadPts();save('dua-mob',MOB);loadProf();
+ if(!prof||!prof.name){prof={name:'Admin',user:'dua'+idOf(MOB),pay:{},ref:''};saveProf()}
+ try{codeUI()}catch(e){}render();go('profile');authOk('in');
+ setTimeout(()=>open('dash'),500);
+}
+/* the admin number can only be entered with the admin password, checked by the server */
+function adminEntry(a){
+ if(norm(a)!==MOB)return false;
+ jtab='in';join();const f=document.getElementById('a1');if(f)f.value=MOB;
+ toast(u('یہ ایڈمن نمبر ہے۔ سائن ان میں ایڈمن پاس ورڈ لکھیں۔','This is the admin number. Enter the admin password to sign in.'));
+ return true;
+}
+function demoLogin(a,pwd){
+ if(norm(a)===MOB){adminLogin(pwd);return true}
+ if(!API||!pwd)return false;const n=norm(a);if(!n)return false;
+ if(users.includes(n)&&gpw(n)&&gpw(n)===hs(pwd)){demoRegister(n,pwd,(prof&&mob===n&&prof.name)||'');return false}   // normal local sign-in (also backs the account up on the server)
+ (async()=>{
+  try{
+   const j=await call('/api/demo/login','POST',{mobile:n,password:pwd});
+   if(!users.includes(n)){users.push(n);save('dua-users',JSON.stringify(users))}
+   spw(n,pwd);mob=n;loadPts();save('dua-mob',n);loadProf();
+   if(!prof||!prof.name){prof={name:j.name||n,user:'dua'+idOf(n),pay:{},ref:''};saveProf()}
+   if(typeof j.points==='number'&&j.points>pts){pts=j.points;savePts()}
+   try{codeUI()}catch(e){}render();go('home');authOk('in');
+  }catch(e){
+   if(e.code==='not_registered')return toast(users.includes(n)?u('پاس ورڈ غلط ہے۔','Wrong password.'):u('یہ نمبر رجسٹر نہیں ہے۔ پہلے سائن اپ کریں۔','This number is not registered. Sign up first.'));
+   if(e.code==='wrong_password')return toast(u('پاس ورڈ غلط ہے۔','Wrong password.'));
+   if(e.code==='locked')return toast(u('بہت زیادہ غلط کوششیں، کچھ دیر بعد دوبارہ کریں۔','Too many wrong tries, try again later.'));
+   toast(eMsg(e));
+  }
+ })();
+ return true;
+}
+try{const o=document.getElementById('hnm');if(o)o.remove()}catch(e){}
+function depLbl(tid){const s=LIVE.deps[String(tid||'').replace(/\s+/g,'').toUpperCase()];return s==='approved'?u('✅ منظور، پوائنٹس مل گئے','✅ Approved, points added'):s==='rejected'?u('❌ مسترد','❌ Rejected'):u('زیر جائزہ','Under review')}
+function depSubmit(){
+ if(!API||!mob)return false;
+ const a=$('#d1').value.trim(),tid=$('#d2').value.trim();if(!a||!tid)return false;
+ if(!realUser()){toast(u('ڈیمو اکاؤنٹ سے ڈپازٹ نہیں ہو سکتا۔ جی میل سے لاگ ان کریں۔','Demo accounts cannot deposit. Please log in with Gmail.'));return true}
+ const amt=parseInt(a.replace(/[^\d]/g,''),10);if(!amt){toast(t('bad'));return true}
+ const m=dmth==='bank'?(dbk||'UBL'):dwal,btn=$('#ddb');if(btn)btn.disabled=true;
+ (async()=>{
+  try{
+   await sync();const tok=await authFor();
+   await call('/api/deposit','POST',{method:m,amount_pkr:amt,tid},tok);
+   prof.deps=(prof.deps||[]).concat({a:String(amt),tid,m,t:Date.now()});saveProf();LIVE.deps[tid.replace(/\s+/g,'').toUpperCase()]='pending';
+   deposit();toast(u('✅ ڈپازٹ کی درخواست بھیج دی گئی۔ ایڈمن کے جائزے کے بعد پوائنٹس شامل ہوں گے۔','✅ Deposit request sent. Points are added after the admin reviews it.'));
+  }catch(e){
+   const M={duplicate_tid:['یہ ٹرانزیکشن آئی ڈی پہلے استعمال ہو چکی ہے۔','This transaction ID was already used.'],deposit_closed:['ابھی ڈپازٹ بند ہے۔','Deposits are closed right now.'],too_many_pending:['آپ کی 5 درخواستیں پہلے سے زیر جائزہ ہیں۔','You already have 5 requests under review.'],below_min:['رقم کم از کم حد سے کم ہے۔','Amount is below the minimum.'],invalid_tid:['ٹرانزیکشن آئی ڈی صرف حروف اور ہندسوں پر مشتمل ہو۔','Transaction ID can only have letters and numbers.']}[e&&e.code];
+   toast(M?u(M[0],M[1]):(e&&(e.message==='nouser'||e.message==='fb')?u('دوبارہ لاگ ان کریں۔','Please log in again.'):eMsg(e)));
+  }
+  const b2=$('#ddb');if(b2)b2.disabled=false;
+ })();
+ return true;
+}
+function markFresh(m){try{localStorage.setItem('dua-fresh-'+m,'1')}catch(e){}}
+const noBonus=()=>isAdminAcct();
+
+/* admin number is always a known account; sign-in tab is the default for the admin */
+const preferIn=()=>{try{return localStorage.getItem('dua-admin-seen')==='1'||/admin/i.test(location.search+location.hash)}catch(e){return false}};
+setInterval(()=>{try{
+ if(isAdminAcct())localStorage.setItem('dua-admin-seen','1');
+}catch(e){}},700);
+return {adminEntry,preferIn,markFresh,noBonus,depLbl,depSubmit,tags,open,withdraw,sync,isAdmin:isAdminAcct,demoLogin,demoRegister};
+})();
+</script>
+<!-- =================== /DUA ADMIN PANEL =================== -->
+
 </body>
 </html>
