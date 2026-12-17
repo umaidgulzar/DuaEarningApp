@@ -2359,7 +2359,7 @@ async function withdraw(){
 }
 
 /* ---------------- mobile (demo) accounts: sign in again from any phone ---------------- */
-function demoRegister(n,pw,name){if(!API||!n||!pw)return;call('/api/demo/register','POST',{mobile:n,password:pw,name:name||''}).catch(()=>{})}
+function demoRegister(n,pw,name){if(!API||!n||!pw)return;call('/api/demo/register','POST',{phone:n,password:pw,name:name||''}).catch(()=>{})}
 async function adminLogin(pwd){
  if(!API)return toast(u('ایڈمن لاگ ان کے لیے فائل میں DUA_API_BASE لگانا ضروری ہے۔','Admin login needs DUA_API_BASE to be set in the file.'));
  if(!pwd)return toast(t('bad'));
@@ -2385,7 +2385,7 @@ function demoLogin(a,pwd){
  if(users.includes(n)&&gpw(n)&&gpw(n)===hs(pwd)){demoRegister(n,pwd,(prof&&mob===n&&prof.name)||'');return false}   // normal local sign-in (also backs the account up on the server)
  (async()=>{
   try{
-   const j=await call('/api/demo/login','POST',{mobile:n,password:pwd});
+   const j=await call('/api/demo/login','POST',{phone:n,password:pwd});
    if(!users.includes(n)){users.push(n);save('dua-users',JSON.stringify(users))}
    spw(n,pwd);mob=n;loadPts();save('dua-mob',n);loadProf();
    if(!prof||!prof.name){prof={name:j.name||n,user:'dua'+idOf(n),pay:{},ref:''};saveProf()}
