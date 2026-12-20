@@ -1124,7 +1124,36 @@ const GN={mem:['کارڈ گیم','Card game'],num:['1 2 3 گیم','1 2 3 game'],
 let SND=true;try{SND=localStorage.getItem('dua-snd')!=='0'}catch(e){}
 let AC=null;function snd(k){if(!SND||scr==='join')return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const f={tick:[600],dice:[380+Math.floor(Math.random()*320)],ok:[660,880],bad:[220,160],win:[523,659,784,1047],next:[784,988,1319]}[k]||[600];f.forEach((hz,i)=>{const o=AC.createOscillator(),g=AC.createGain(),t0=AC.currentTime+i*.12;o.frequency.value=hz;o.type=k==='bad'?'sawtooth':'sine';o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.15,t0);g.gain.exponentialRampToValueAtTime(.001,t0+.15);o.start(t0);o.stop(t0+.16)})}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('.gc,.gt'))snd('tick')},true);
-function addPts(p,l){snd('win');pts+=p;savePts();prof.log=(prof.log||[]).concat({d:dk(),t:Date.now(),p,l:l||gtab}).slice(-200);saveProf();ptsUI()}
+let EARN_BUSY=0;
+function addPts(p,l){
+ snd('win');
+ const game=String(l||gtab||'game').slice(0,32);
+ const isDemo=demoUser();
+ if((isDemo||/^e:/.test(mob||''))&&game!=='signup'){
+  const claimId=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():(String(Date.now())+'-'+Math.random().toString(36).slice(2));
+  const tokP=isDemo
+   ?Promise.resolve((()=>{try{return localStorage.getItem('dua-demo-token-'+mob)||''}catch(e){return ''}})())
+   :authFor();
+  EARN_BUSY++;
+  tokP.then(tok=>{
+   if(!API||!tok)throw new Error('nosession');
+   return call(isDemo?'/api/demo/earn':'/api/earn','POST',{points:Number(p),game,claim_id:claimId},tok);
+  })
+   .then(j=>{
+    if(typeof j.points!=='number')throw new Error('Server points were not returned');
+    pts=j.points;savePts();
+    prof.log=(prof.log||[]).concat({d:dk(),t:Date.now(),p:Number(p),l:game}).slice(-200);
+    saveProf();ptsUI();
+   })
+   .catch(e=>{
+    const sess=['nosession','fb','nouser'].includes(e&&e.message);
+    toast(sess?u('پوائنٹس محفوظ کرنے کے لیے دوبارہ لاگ اِن کریں۔','Please sign in again to save your points.'):(e.message||u('پوائنٹس سرور پر محفوظ نہیں ہو سکے۔','Could not save points to server.')));
+   })
+   .finally(()=>{EARN_BUSY=Math.max(0,EARN_BUSY-1)});
+  return;
+ }
+ pts+=p;savePts();prof.log=(prof.log||[]).concat({d:dk(),t:Date.now(),p,l:game}).slice(-200);saveProf();ptsUI()
+}
 function greetNow(){const h=new Date().getHours();if(h>=5&&h<12)return['🌅',u('صبح بخیر','Good Morning')];if(h>=12&&h<17)return['☀️',u('سہ پہر بخیر','Good Afternoon')];return h>=20||h<5?['🌙',u('شب بخیر','Good Night')]:['🌆',u('شام بخیر','Good Evening')]}
 function greetHTML(nm){const g=greetNow();return `<div class="greet" id="greet"><span class="gri" aria-hidden="true">${g[0]}</span><div><span class="grt1">${g[1]}</span>${nm?'<span class="grt2">'+nm+'</span>':''}</div></div>`}
 function wxPeriod(){const h=new Date().getHours();let p=h>=5&&h<12?'morning':h>=12&&h<17?'noon':h>=17&&h<20?'evening':'night';if(WXDAY===0&&p!=='night')p='night';else if(WXDAY===1&&p==='night')p='morning';return p} function wxHTML(){const st=[[8,12],[22,44],[38,10],[55,32],[70,8],[84,38],[92,18],[14,72],[60,74],[4,30],[30,64],[46,20],[48,58],[62,50],[76,60],[88,70],[96,50],[18,40],[36,36],[52,80],[68,28],[80,18],[94,84],[10,86],[26,84],[40,48],[72,76]].map((p,i)=>'<b class="stx" style="left:'+p[0]+'%;top:'+p[1]+'%;animation-delay:-'+(i*.7)+'s">★</b>').join('');return '<div class="wx" aria-hidden="true"><i class="sun"></i><i class="moon"></i><i class="cl" style="top:8px;animation-duration:30s"></i><i class="cl" style="top:50px;animation-duration:42s;animation-delay:-14s"></i><i class="cl" style="top:88px;animation-duration:36s;animation-delay:-26s"></i><i class="cl" style="top:28px;width:84px;height:24px;animation-duration:46s;animation-delay:-30s;opacity:.8"></i><i class="cl" style="top:124px;width:56px;height:17px;animation-duration:34s;animation-delay:-8s"></i><i class="cl" style="top:170px;width:92px;height:26px;animation-duration:52s;animation-delay:-38s;opacity:.75"></i><i class="cl" style="top:214px;width:60px;height:18px;animation-duration:40s;animation-delay:-20s;opacity:.85"></i><b class="bd" style="top:34px">🐦</b>'+st+'</div>'} function greetUpd(){$$('.pcard[data-wx]').forEach(e=>{e.dataset.wx=wxPeriod()});const g=greetNow();$$('.grt1').forEach(e=>e.textContent=g[1]);$$('.gri').forEach(e=>e.textContent=g[0])}
@@ -1183,7 +1212,7 @@ const ZD={ttt:['آپ X ہیں۔ تین خانے ایک لائن میں بنائ�
 const ZL=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
 const ZW=b=>{for(const[a,c,d]of ZL)if(b[a]&&b[a]===b[c]&&b[a]===b[d])return b[a];return b.includes('')?'':'D'};
 const ZM=b=>{const e=[...b.keys()].filter(i=>!b[i]);for(const p of['O','X'])for(const i of e){const t=b.slice();t[i]=p;if(ZW(t)===p)return i}return b[4]?e[R(0,e.length-1)]:4};
-const ZE=(p,m,ul)=>p>0?fin(p,m,ul):toast(m);
+const ZE=(p,m,ul)=>fin(Math.max(1,Math.floor(Number(p)||0)),m,ul);
 const zg=(c,h)=>{$('#gb').style.gridTemplateColumns=c;$('#gb').innerHTML=h};
 const ZG={
 ttt:{init(){X.b=Array(9).fill('');X.over=false},
@@ -1233,7 +1262,7 @@ function snew(){X.n=15;X.s=[{x:7,y:7},{x:6,y:7},{x:5,y:7}];X.d='R';X.nd='R';X.sc
 function sfood(){do{X.f={x:R(0,X.n-1),y:R(0,X.n-1)}}while(X.s.some(c=>c.x===X.f.x&&c.y===X.f.y))}
 function sdir(d){const o={U:'D',D:'U',L:'R',R:'L'};if(X.k==='snake'&&o[d]!==X.d)X.nd=d}
 function stick(){if(!X.alive||X.k!=='snake'||scr!=='game'||ghub)return;X.d=X.nd;const h={...X.s[0]};if(X.d==='R')h.x++;if(X.d==='L')h.x--;if(X.d==='U')h.y--;if(X.d==='D')h.y++;
- if(h.x<0||h.y<0||h.x>=X.n||h.y>=X.n||X.s.some(c=>c.x===h.x&&c.y===h.y)){X.alive=false;clearInterval(X.int);snake_draw();return fin(Math.min(X.sc*PTS.snake,40),u('گیم ختم! دانے: ','Game over! Food: ')+X.sc,X.sc>=3)}
+ if(h.x<0||h.y<0||h.x>=X.n||h.y>=X.n||X.s.some(c=>c.x===h.x&&c.y===h.y)){X.alive=false;clearInterval(X.int);snake_draw();return fin(Math.max(1,Math.min(X.sc*PTS.snake,40)),u('گیم ختم! دانے: ','Game over! Food: ')+X.sc,X.sc>=3)}
  X.s.unshift(h);if(h.x===X.f.x&&h.y===X.f.y){X.sc++;sfood()}else X.s.pop();snake_draw()}
 function snake_draw(){let c=$('#sc');if(!c){$('#gb').style.gridTemplateColumns='1fr';$('#gb').innerHTML=`<canvas id="sc" width="300" height="300" style="width:100%;max-width:300px;margin:auto;display:block;border-radius:12px;touch-action:none"></canvas><div style="display:grid;grid-template-columns:repeat(3,64px);gap:6px;justify-content:center;margin-top:6px"><span></span><button class="gc" data-d="U" aria-label="up">▲</button><span></span><button class="gc" data-d="L" aria-label="left">◀</button><button class="gc" data-d="D" aria-label="down">▼</button><button class="gc" data-d="R" aria-label="right">▶</button></div>`;c=$('#sc')}
  const g=c.getContext('2d'),z=20;g.fillStyle='#E6F2F0';g.fillRect(0,0,300,300);g.fillStyle='#D33';g.fillRect(X.f.x*z+2,X.f.y*z+2,z-4,z-4);X.s.forEach((p,i)=>{g.fillStyle=i?'#0F766E':'#064E4A';g.fillRect(p.x*z+1,p.y*z+1,z-2,z-2)});$('#gm').textContent='🐍 '+X.sc}
@@ -1304,7 +1333,7 @@ ZG.race={
    for(const o of S.coins)if(!o.got&&Math.abs(LX[o.l]-S.px)<30&&Math.abs(o.y-410)<34){o.got=1;S.cn++;snd('tick')}
    S.coins=S.coins.filter(o=>!o.got);
    S.score=Math.floor(S.dist/25)+S.cn*5;$('#gm').textContent='L'+(NLV.race||1)+' · 🏎️ '+S.score+' · 🪙 '+S.cn;
-   for(const o of S.cars)if(Math.abs(LX[o.l]-S.px)<32&&Math.abs(o.y-410)<62){snd('bad');over(Math.min(Math.floor(S.score/20),40),u('ٹکر! اسکور: ','Crash! Score: ')+S.score,S.score>=40);break}}
+   for(const o of S.cars)if(Math.abs(LX[o.l]-S.px)<32&&Math.abs(o.y-410)<62){snd('bad');over((S.score>0?Math.min(Math.max(1,Math.floor(S.score/20)),40):0),u('ٹکر! اسکور: ','Crash! Score: ')+S.score,S.score>=40);break}}
   g.fillStyle='#2f8f46';g.fillRect(0,0,320,500);g.fillStyle='#276f38';for(let y=-80+S.off;y<500;y+=80){g.fillRect(0,y,30,40);g.fillRect(290,y+40,30,40)}
   g.fillStyle='#3a3f4a';g.fillRect(30,0,260,500);g.fillStyle='#fff';g.fillRect(30,0,5,500);g.fillRect(285,0,5,500);
   g.fillStyle='#e5e7eb';for(let y=-80+S.off;y<500;y+=80){g.fillRect(118,y,4,44);g.fillRect(198,y,4,44)}
@@ -1381,7 +1410,7 @@ ZG.run={
    S.obs.forEach(o=>o.z-=v*dt);S.coins.forEach(o=>o.z-=v*dt);S.obs=S.obs.filter(o=>o.z>-160);S.coins=S.coins.filter(o=>o.z>-160);
    for(const o of S.coins)if(!o.got&&o.z<35&&o.z>-35&&Math.abs(S.px-o.l)<.5&&S.jy<60){o.got=1;S.cn++;snd('tick')}S.coins=S.coins.filter(o=>!o.got);
    S.score=Math.floor(S.dist/60)+S.cn*3;$('#gm').textContent='L'+(NLV.run||1)+' · 🏃 '+S.score+' · 🪙 '+S.cn;
-   for(const o of S.obs)if(o.z<35&&o.z>-30&&Math.abs(S.px-o.l)<.5){const hit=o.t==='block'||(o.t==='low'&&S.jy<34)||(o.t==='high'&&S.slide<=0);if(hit){snd('bad');over(Math.min(Math.floor(S.score/20),40),u('ٹکر! اسکور: ','Crash! Score: ')+S.score,S.score>=40);break}}}
+   for(const o of S.obs)if(o.z<35&&o.z>-30&&Math.abs(S.px-o.l)<.5){const hit=o.t==='block'||(o.t==='low'&&S.jy<34)||(o.t==='high'&&S.slide<=0);if(hit){snd('bad');over((S.score>0?Math.min(Math.max(1,Math.floor(S.score/20)),40):0),u('ٹکر! اسکور: ','Crash! Score: ')+S.score,S.score>=40);break}}}
   /* scene */
   const sky=g.createLinearGradient(0,0,0,RH);sky.addColorStop(0,'#312e81');sky.addColorStop(1,'#fb7185');g.fillStyle=sky;g.fillRect(0,0,320,RH+2);g.fillStyle='#fde68a';g.beginPath();g.arc(240,110,26,0,7);g.fill();
   g.fillStyle='#1e1b4b';[[0,60,38],[40,45,50],[95,70,30],[130,52,44],[190,66,34],[230,48,46],[285,60,40]].forEach(b=>g.fillRect(b[0],RH-b[1],b[2],b[1]));
@@ -1411,7 +1440,7 @@ const bgen=to=>{const S=X,T=S.T;while(S.tx<to){if(S.tx>=S.nextRamp){const rh=34+
   else{S.slope=cl(S.slope+(Math.random()-.5)*.16+(S.ty>310?-.03:S.ty<220?.03:0),-.3,.3);S.tx+=20;S.ty+=S.slope*20;T.push({x:S.tx,y:S.ty})}}
  while(S.cx<to){for(let k=0;k<4;k++){const x=S.cx+k*26;S.coins.push({x,y:gnd(x)-34})}S.cx+=R(380,700)}
  while(S.fx<to){S.cans.push({x:S.fx,y:gnd(S.fx)-38});S.fx+=R(1500,1900)}};
-const bikeCrash=()=>{const S=X;snd('bad');over(Math.min(Math.floor(S.score/20),40),u('بائیک گر گئی! اسکور: ','Crashed! Score: ')+S.score,S.score>=40)};
+const bikeCrash=()=>{const S=X;snd('bad');over((S.score>0?Math.min(Math.max(1,Math.floor(S.score/20)),40):0),u('بائیک گر گئی! اسکور: ','Crashed! Score: ')+S.score,S.score>=40)};
 ZG.bike={
  init(){Object.assign(X,{ready:true,over:false,T:[{x:-300,y:260},{x:0,y:260},{x:300,y:260}],tx:300,ty:260,slope:0,nextRamp:560,x:60,y:260,vx:0,vy:0,a:0,av:0,air:false,fuel:100,coins:[],cans:[],cx:420,fx:1300,cn:0,gas:false,brk:false,camY:60,score:0})},
  draw(){if(live()){if(!X.tok)loop('bike',ZG.bike.step);return}
@@ -1432,7 +1461,7 @@ ZG.bike={
    for(const o of S.cans)if(!o.got&&Math.abs(o.x-S.x)<26&&Math.abs(o.y-(S.y-14))<30){o.got=1;S.fuel=Math.min(100,S.fuel+30);snd('ok')}
    S.coins=S.coins.filter(o=>!o.got&&o.x>S.x-300);S.cans=S.cans.filter(o=>!o.got&&o.x>S.x-300);
    S.score=Math.max(0,Math.floor((S.x-60)/30))+S.cn*5;$('#gm').textContent='L'+(NLV.bike||1)+' · 🏍️ '+S.score+' · ⛽ '+Math.max(0,Math.round(S.fuel))+'%';
-   if(!S.over&&S.fuel<=0&&!S.air&&S.vx<6){over(Math.min(Math.floor(S.score/20),40),u('پیٹرول ختم! اسکور: ','Out of fuel! Score: ')+S.score,S.score>=40)}}
+   if(!S.over&&S.fuel<=0&&!S.air&&S.vx<6){over((S.score>0?Math.min(Math.max(1,Math.floor(S.score/20)),40):0),u('پیٹرول ختم! اسکور: ','Out of fuel! Score: ')+S.score,S.score>=40)}}
   const camX=S.x-110;S.camY+=((S.y-210)-S.camY)*Math.min(1,dt*4);
   const sky=g.createLinearGradient(0,0,0,400);sky.addColorStop(0,'#7dd3fc');sky.addColorStop(1,'#e0f2fe');g.fillStyle=sky;g.fillRect(0,0,340,400);
   g.fillStyle='#fff';g.globalAlpha=.8;[[40,60],[180,40],[290,80]].forEach(c=>{const x=((c[0]-camX*.1)%420+420)%420-40;g.beginPath();g.arc(x,c[1],16,0,7);g.arc(x+18,c[1]+4,13,0,7);g.arc(x-16,c[1]+5,12,0,7);g.fill()});g.globalAlpha=1;
@@ -1566,7 +1595,7 @@ const g48Move=d=>{const S=X,b=S.b.slice();let moved=false,gain=0;for(let i=0;i<4
  if(!moved)return;S.b=b;S.score+=gain;g48Spawn();snd(gain?'ok':'tick');ZG.g2048.draw();
  const can=S.b.some((v,i)=>!v||(i%4<3&&v===S.b[i+1])||(i<12&&v===S.b[i+4]));const goal=512*Math.min(S.lv,4);
  if(S.b.some(v=>v>=goal)){S.over=true;ZE(Math.min(Math.floor(S.score/40)+10,40),u('شاباش! ٹائل ','Great! Tile ')+goal,true);setTimeout(()=>{if(X.k==='g2048'&&X.over&&!ghub)nextLv()},2600)}
- else if(!can){over(Math.min(Math.floor(S.score/50),40),u('چالیں ختم! اسکور: ','No moves! Score: ')+S.score,S.score>=200)}};
+ else if(!can){over((S.score>0?Math.min(Math.max(1,Math.floor(S.score/50)),40):0),u('چالیں ختم! اسکور: ','No moves! Score: ')+S.score,S.score>=200)}};
 ZG.g2048={
  init(){const lv=NLV.g2048||1;Object.assign(X,{lv,b:Array(16).fill(0),score:0,over:false});g48Spawn();g48Spawn()},
  draw(){const gb=$('#gb');gb.style.gridTemplateColumns='1fr';gb.innerHTML=`<div id="g48" style="background:#bbada0;border-radius:12px;padding:8px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:340px;margin:auto;touch-action:none;user-select:none;direction:ltr">${X.b.map(v=>`<div style="aspect-ratio:1;border-radius:8px;background:${G48C[v]||'#3c3a32'};color:${v>4?'#fff':'#776e65'};display:flex;align-items:center;justify-content:center;font-weight:800;font-size:${v>=1024?20:v>=128?24:30}px">${v||''}</div>`).join('')}</div><div class="mut" style="text-align:center;margin-top:8px">${u('ہدف: ','Goal: ')}${512*Math.min(X.lv,4)}</div>`;
@@ -2971,14 +3000,23 @@ async function sync(){
  if(mob===MOB&&!gk())return;   // admin wallet syncs only after the admin password was accepted
  LIVE.busy=true;LIVE.last=Date.now();
  try{
-  const tok=await authFor(),sent=pts;
-  const fk='dua-fresh-'+mob;let fresh=false;try{fresh=localStorage.getItem(fk)==='1'}catch(e){}
-  const j=await call('/api/sync','POST',{fresh,points:sent,name:(prof&&prof.name)||'',app_id:idOf(mob),ref_code:myCode(),mobile:demoUser()?mob:undefined},tok,mob===MOB?gk():null,mob===MOB?MOB:null);
-  LIVE.lastMob=mob;if(fresh){try{localStorage.removeItem(fk)}catch(e){}}
-  if(Array.isArray(j.deposits)){const nd={};j.deposits.forEach(x=>nd[String(x.tid).toUpperCase()]=x.status);const ch=JSON.stringify(nd)!==JSON.stringify(LIVE.deps);LIVE.deps=nd;if(ch){try{deposit()}catch(e){}}}
-  if(typeof j.points==='number'&&pts===sent&&j.points!==pts){pts=j.points;savePts();try{ptsUI()}catch(e){}try{if(scr==='profile')profile()}catch(e){}}
-  LIVE.lastPts=pts;
-  if(j.status!==LIVE.st){LIVE.st=j.status;blocker(j.status);if(j.status==='converted')toast(u('آپ کا ڈیمو اکاؤنٹ اصل اکاؤنٹ میں منتقل ہو گیا۔ جی میل سے لاگ ان کریں۔','Your demo account was moved to a real account. Log in with Gmail.'))}
+  if(demoUser()){
+   let demoToken='';try{demoToken=localStorage.getItem('dua-demo-token-'+mob)||''}catch(e){}
+   if(!demoToken)throw new Error('Demo session missing');
+   const j=await call('/api/demo/me','GET',null,demoToken);
+   if(typeof j.points!=='number')throw new Error('Server points were not returned');
+   if(!EARN_BUSY){pts=j.points;savePts();try{ptsUI()}catch(e){}try{if(scr==='profile')profile()}catch(e){}}
+   LIVE.lastMob=mob;LIVE.lastPts=pts;
+  }else{
+   const tok=await authFor(),sent=pts;
+   const fk='dua-fresh-'+mob;let fresh=false;try{fresh=localStorage.getItem(fk)==='1'}catch(e){}
+   const j=await call('/api/sync','POST',{fresh,points:sent,name:(prof&&prof.name)||'',app_id:idOf(mob),ref_code:myCode()},tok,mob===MOB?gk():null,mob===MOB?MOB:null);
+   LIVE.lastMob=mob;if(fresh){try{localStorage.removeItem(fk)}catch(e){}}
+   if(Array.isArray(j.deposits)){const nd={};j.deposits.forEach(x=>nd[String(x.tid).toUpperCase()]=x.status);const ch=JSON.stringify(nd)!==JSON.stringify(LIVE.deps);LIVE.deps=nd;if(ch){try{deposit()}catch(e){}}}
+   if(typeof j.points==='number'&&pts===sent&&j.points!==pts){pts=j.points;savePts();try{ptsUI()}catch(e){}try{if(scr==='profile')profile()}catch(e){}}
+   LIVE.lastPts=pts;
+   if(j.status!==LIVE.st){LIVE.st=j.status;blocker(j.status);if(j.status==='converted')toast(u('آپ کا ڈیمو اکاؤنٹ اصل اکاؤنٹ میں منتقل ہو گیا۔ جی میل سے لاگ ان کریں۔','Your demo account was moved to a real account. Log in with Gmail.'))}
+  }
  }catch(e){/* offline or not signed in: try again later */}
  LIVE.busy=false;
 }
@@ -3010,7 +3048,19 @@ async function withdraw(){
 }
 
 /* ---------------- mobile (demo) accounts: sign in again from any phone ---------------- */
-function demoRegister(n,pw,name){if(!API||!n||!pw)return;call('/api/demo/register','POST',{phone:n,password:pw,name:name||''}).then(j=>console.log('Demo registration:',j)).catch(e=>{console.error('Demo registration failed:',e);toast(e.message||String(e))})}
+async function demoRegister(n,pw,name){
+ if(!API||!n||!pw)return null;
+ try{
+  let j;
+  try{j=await call('/api/demo/register','POST',{phone:n,password:pw,name:name||''})}
+  catch(regError){j=await call('/api/demo/login','POST',{phone:n,password:pw})}
+  if(!j.token)throw new Error('Demo session token missing');
+  localStorage.setItem('dua-demo-token-'+n,j.token);
+  if(typeof j.points==='number'){try{localStorage.setItem('dua-pts-'+encodeURIComponent(n),String(j.points))}catch(e){}if(mob===n){pts=j.points;savePts();try{ptsUI()}catch(e){}}}
+  console.log('Demo account connected to server:',j.demo_id||n);
+  return j;
+ }catch(e){console.error('Demo registration/login failed:',e);toast(e.message||String(e));return null}
+}
 async function adminLogin(pwd){
  if(!API)return toast(u('ایڈمن لاگ ان کے لیے فائل میں DUA_API_BASE لگانا ضروری ہے۔','Admin login needs DUA_API_BASE to be set in the file.'));
  if(!pwd)return toast(t('bad'));
@@ -3033,7 +3083,7 @@ function adminEntry(a){
 function demoLogin(a,pwd){
  if(norm(a)===MOB){adminLogin(pwd);return true}
  if(!API||!pwd)return false;const n=norm(a);if(!n)return false;
- if(users.includes(n)&&gpw(n)&&gpw(n)===hs(pwd)){demoRegister(n,pwd,(prof&&mob===n&&prof.name)||'');return false}   // normal local sign-in (also backs the account up on the server)
+ // Always authenticate demo accounts with the server to obtain a demo session token.
  (async()=>{
   try{
    const j=await call('/api/demo/login','POST',{phone:n,password:pwd});
@@ -3042,7 +3092,7 @@ function demoLogin(a,pwd){
    if(!users.includes(n)){users.push(n);save('dua-users',JSON.stringify(users))}
    spw(n,pwd);mob=n;loadPts();save('dua-mob',n);loadProf();
    if(!prof||!prof.name){prof={name:j.name||n,user:'dua'+idOf(n),pay:{},ref:''};saveProf()}
-   if(typeof j.points==='number'&&j.points>pts){pts=j.points;savePts()}
+   if(typeof j.points==='number'){pts=j.points;savePts()}
    try{codeUI()}catch(e){}render();go('home');authOk('in');
   }catch(e){
    if(e.code==='not_registered')return toast(users.includes(n)?u('پاس ورڈ غلط ہے۔','Wrong password.'):u('یہ نمبر رجسٹر نہیں ہے۔ پہلے سائن اپ کریں۔','This number is not registered. Sign up first.'));
@@ -3076,7 +3126,7 @@ function depSubmit(){
  return true;
 }
 function markFresh(m){try{localStorage.setItem('dua-fresh-'+m,'1')}catch(e){}}
-const noBonus=()=>isAdminAcct();
+const noBonus=()=>isAdminAcct()||demoUser();
 
 /* admin number is always a known account; sign-in tab is the default for the admin */
 const preferIn=()=>{try{return localStorage.getItem('dua-admin-seen')==='1'||/admin/i.test(location.search+location.hash)}catch(e){return false}};
